@@ -1,0 +1,1 @@
+The whole design process is being done in the JSON notation. Every object like _rectangle_, _text_ or _image_ have their own special properties but the constructions is most likely the same.
