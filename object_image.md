@@ -157,6 +157,8 @@ The image object looks as the following:
             opacity
         </td>
         <td>
+            Currently usupported
+            <br>
             Sets the opactity of the image.
         </td>
         <td>
@@ -168,6 +170,8 @@ The image object looks as the following:
             use_alpha
         </td>
         <td>
+            Experimental Feature
+            <br>
             This parameter implements the alpha feature to ignore the transparent pixels from image formats like png.
         </td>
         <td>
@@ -179,6 +183,8 @@ The image object looks as the following:
             use_alpha_v2
         </td>
         <td>
+            Experimental Feature
+            <br>
             This parameter implements the alpha v2 feature to ignore the transparent pixels from image formats like png. Can only be active while the the "use_alpha" feature is not enabled.
         </td>
         <td>
@@ -190,6 +196,8 @@ The image object looks as the following:
             filter
         </td>
         <td>
+            Experimental Feature
+            <br>
             Apply a filter to your image. To use multiple filter just insert a comma between them like this: "cut,gradient"
             <br>
             <table>
@@ -256,6 +264,8 @@ The image object looks as the following:
             filter_config
         </td>
         <td>
+            Experimental Feature
+            <br>
             Set filter parameters for your selected filters. It is important to set the filter config in the same oder and index as the filters.
             <br>
             For example the filters "cut,gradient" need the filter config like so: 

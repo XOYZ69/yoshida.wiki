@@ -132,6 +132,8 @@ The text object looks as the following:
             font_style
         </td>
         <td>
+            Currently usupported
+            <br>
             Set the font style if there are multiple style of the fonts available. the font style "bold" or the font "secrcode" will look for the font file "secrcode-bold".
         </td>
         <td>
