@@ -230,9 +230,11 @@ The image object looks as the following:
                         gradient
                     </td>
                     <td>
-                        Apply the gradient filter whicht will fade out the image from one side.
+                        Apply the gradient filter to fade out the image.
                         <br>
-                        (Currently only from the bottom and you need to set the filter config for it to work)
+                        This fade can be side configured.
+                        <br>
+                        (Currently only bottom side works)
                     </td>
                 </tr>
                 <tr>
@@ -240,7 +242,7 @@ The image object looks as the following:
                         cut
                     </td>
                     <td>
-                        Apply the cut filter to cut off the image by a specific amount of pixels from one side.
+                        Cut off image from one side by x pixels.
                     </td>
                 </tr>
             </table>
