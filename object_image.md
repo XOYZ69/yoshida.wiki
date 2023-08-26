@@ -132,7 +132,7 @@ The image object looks as the following:
             Sets the path to the image which should be displayed. This can also be an url if it is available through a public link.
         </td>
         <td style="width: 50px">
-            "data/example/gamecard_simple/icons8-google-scholar-512.png"
+            see json
         </td>
     </tr>
     <tr>
