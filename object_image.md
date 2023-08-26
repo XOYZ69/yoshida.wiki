@@ -230,7 +230,9 @@ The image object looks as the following:
                         gradient
                     </td>
                     <td>
-                        Apply the gradient filter whicht will fade out the image from one side. (Currently only from the bottom and you need to set the filter config for it to work)
+                        Apply the gradient filter whicht will fade out the image from one side.
+                        <br>
+                        (Currently only from the bottom and you need to set the filter config for it to work)
                     </td>
                 </tr>
                 <tr>
