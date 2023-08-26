@@ -20,12 +20,26 @@ The ellipse object looks as the following:
 ## Parameters
 
 <table>
+    <tr style="font-weight: bold">
+        <td>
+            Parameter
+        </td>
+        <td>
+            Description
+        </td>
+        <td>
+            Default Value
+        </td>
+    </tr>
     <tr>
         <td>
             type
         </td>
         <td>
             Defines the type of the object you are using and is mandatory for the interpreter to work.
+        </td>
+        <td>
+            -
         </td>
     </tr>
     <tr>
@@ -35,6 +49,9 @@ The ellipse object looks as the following:
         <td>
             Sets a description for your object that can help your differentiate between different objects or can explain what this specific object does. This parameter has no further impact on your design.
         </td>
+        <td>
+            "Some Ellipse"
+        </td>
     </tr>
     <tr>
         <td>
@@ -42,6 +59,9 @@ The ellipse object looks as the following:
         </td>
         <td>
             Sets the center x coordinate of your object in pixel
+        </td>
+        <td>
+            0
         </td>
     </tr>
     <tr>
@@ -51,6 +71,9 @@ The ellipse object looks as the following:
         <td>
             Sets the center y coordinate of your object in pixel
         </td>
+        <td>
+            0
+        </td>
     </tr>
     <tr>
         <td>
@@ -58,6 +81,9 @@ The ellipse object looks as the following:
         </td>
         <td>
             Sets the height of the ellipse in pixel.
+        </td>
+        <td>
+            0
         </td>
     </tr>
     <tr>
@@ -67,6 +93,9 @@ The ellipse object looks as the following:
         <td>
             Sets the width of the ellipse in pixel.
         </td>
+        <td>
+            0
+        </td>
     </tr>
     <tr>
         <td>
@@ -75,6 +104,9 @@ The ellipse object looks as the following:
         <td>
             Sets the fill color of the ellipse.
         </td>
+        <td>
+            #000000
+        </td>
     </tr>
     <tr>
         <td>
@@ -82,6 +114,9 @@ The ellipse object looks as the following:
         </td>
         <td>
             Apply logic for to an object. For more information on how logic works look into the logic section.
+        </td>
+        <td>
+            null
         </td>
     </tr>
 </table>

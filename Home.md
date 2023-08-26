@@ -4,6 +4,8 @@ Yoshida is a card creating software designed for giving users the most flexiblit
 
 **Disclaimer:** Yoshida is not released as a version 1.0 which means there can be big changes to the way your layout is created. Especially the logic section needs some optimizations. If you find a bug or are in need a special feature do not hesitate to [create a new issue](https://github.com/XOYZ69/Yoshida/issues/new/choose) to mention it.
 
+**Disclaimer:** This wiki is still being worked on and is not yet up to date to the master branch.
+
 [![Minimum Python Version](https://img.shields.io/badge/Required_python_version-3.10_+-blue.svg)](https://www.python.org/downloads/release/python-3100/)
 
 ## Setup

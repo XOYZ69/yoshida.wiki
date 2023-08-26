@@ -7,3 +7,11 @@
 # Objects
 
 [Ellipse](object_ellipse)
+
+[Image](object_image)
+
+[Polygon](object_polygon)
+
+[Rectangle](object_rectangle)
+
+[Text](object_text)
