@@ -51,7 +51,7 @@ The rectangle object looks as the following:
             Sets a description for your object that can help your differentiate between different objects or can explain what this specific object does. This parameter has no further impact on your design.
         </td>
         <td>
-            "Some Ellipse"
+            "Some Rectangle"
         </td>
     </tr>
     <tr>
@@ -116,10 +116,10 @@ The rectangle object looks as the following:
             color
         </td>
         <td>
-            Sets the fill color of the ellipse.
+            Sets the fill color of the rectangle.
         </td>
         <td>
-            #000000
+            #FFFFFF
         </td>
     </tr>
     <tr>
