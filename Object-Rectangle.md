@@ -1,5 +1,3 @@
-# Rectangle Object
-
 The rectangle object is used to draw rectangles or squares.
 
 The rectangle object looks as the following:

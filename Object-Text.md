@@ -1,5 +1,3 @@
-# Text Object
-
 The text object is used to draw text.
 
 The text object looks as the following:

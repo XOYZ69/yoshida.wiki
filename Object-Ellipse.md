@@ -1,5 +1,3 @@
-# Ellipse Object
-
 The ellipse object is used to draw ellipses or circles. For circles just set x & y to the same amount.
 
 The ellipse object looks as the following:

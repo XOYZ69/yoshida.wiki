@@ -1,5 +1,3 @@
-# Image Object
-
 The image object is used to display images on to your card. This is not limited to locally stored images and allows users to implement images from the web to create dynamic objects.
 
 The image object looks as the following:
