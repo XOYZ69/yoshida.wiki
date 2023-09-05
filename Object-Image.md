@@ -157,7 +157,7 @@ The image object looks as the following:
             opacity
         </td>
         <td>
-            Currently usupported
+            !! Currently usupported
             <br>
             Sets the opactity of the image.
         </td>
@@ -170,7 +170,7 @@ The image object looks as the following:
             use_alpha
         </td>
         <td>
-            Experimental Feature
+            !! Experimental Feature
             <br>
             This parameter implements the alpha feature to ignore the transparent pixels from image formats like png.
         </td>
@@ -183,7 +183,7 @@ The image object looks as the following:
             use_alpha_v2
         </td>
         <td>
-            Experimental Feature
+            !! Experimental Feature
             <br>
             This parameter implements the alpha v2 feature to ignore the transparent pixels from image formats like png. Can only be active while the the "use_alpha" feature is not enabled.
         </td>
@@ -268,7 +268,8 @@ The image object looks as the following:
             <br>
             Set filter parameters for your selected filters. It is important to set the filter config in the same oder and index as the filters.
             <br>
-            For example the filters "cut,gradient" need the filter config like so: 
+            For example the filters "cut,gradient" need the filter config like so:
+            <br>
             "filter_config": [
                 {
                     "side":         "top",
@@ -280,7 +281,8 @@ The image object looks as the following:
                 }
             ]
             <br>
-            For filters with no config there needs to be an empty index holder if there is any config required filter later in the array. For the filter "sharpen,gradient" the filter config needs to look like this: 
+            For filters with no config there needs to be an empty index holder if there is any config required filter later in the array. For the filter "sharpen,gradient" the filter config needs to look like this:
+            <br>
             "filter_config": [
                 {},
                 {

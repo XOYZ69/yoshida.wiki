@@ -1,6 +1,6 @@
 # Overview
 
-[Home](Home)
+[Home](Welcome-to-the-Yoshida-wiki.md)
 
 [Design Custom Cards](Design-Custom-Cards)
 
@@ -8,12 +8,12 @@
 
 # Objects
 
-[Ellipse](object_ellipse)
+[Ellipse](Object-Ellipse.md)
 
-[Image](object_image)
+[Image](Object-Image.md)
 
-[Polygon](object_polygon)
+[Polygon](Object-Polygon.md)
 
-[Rectangle](object_rectangle)
+[Rectangle](Object-Rectangle.md)
 
-[Text](object_text)
+[Text](Object-Text.md)

@@ -6,9 +6,20 @@ The Yoshida Language is an self developed logic language to help design dynamic 
 
 To use define any variable just create a new value in your card design. Not in the body but in design json itself. If you create the variable with the name "var_test" then you can use the value with the syntax "$var_test".
 
+Always existing variables:
+- var_true_path = Contains the path of folder where the setup script is running.
+
 ### String Builders
 
+:small_blue_diamond: "<<a&b&c"
+
+This function helps to build dynamic stirngs. You can connect any number of strings or variables. If you use variables they will automatically converted to strings which can be helpful to display numbers, booleans or arrays inside a text.
+
 ### Math Builders
+
+:small_blue_diamond: ">>math equations"
+
+The math builder helps to calculate dynamic value. Everything can be used as long as there is a space between everything. This includes numbers, brackets and variables.
 
 ## Logic Parameter for automation
 
@@ -38,6 +49,57 @@ This for-loop in the logic parameter will go from 0 to the value of $var_monster
 
 ### VISIBILITY
 
-**Set the **
+**Set the Visibility of an object**
+
+:small_blue_diamond: VISBILITY#TRUE/IF#value1==value2
+
+There are 2 ways to set the visibility of an object. The first is just to say visble true or false with 'VISIBILTY#TRUE' or 'VISIBILITY#FALSE'.
+
+The more complex way is to connect it with an IF:
+
+- VISIBILITY#IF#var_test == 5
+  
+This feature is not perfected at the moment and you need to implement the variable without '$' as well as keeping the spaces before and after the equal signs.
+
+In the future this feature should be replaced by an IF logic handler and just keep the true and false for VISIBILITY.
 
 ### COPY
+
+**Copy settings from previous defined object**
+
+:small_blue_diamond: COPY#MODE#id
+
+This feature simply copies values from an existing object. There are 2 modes at the moment:
+
+- EMPTY
+  - copies only values that are empty in the current object and does not overwrite exisiting values
+- ALL
+  - overwrites all exisitng values
+
+If you select an unsupported mode the copy function will be ignored.
+
+The copy feature implements the "id" parameter inside an object. To be able to copy from any object, the target object needs to have an id so it can be uniquely defined. If there are multiple objects with the same id the first will be selected. An example on how this feature can be used is displayed below. Here I used it to create a Dropshadow behind the text and then only needed to change a few parameters. This helped me keep the card design code a bit cleaner.
+
+```json
+{
+    "type":             "text",
+    "id":               "text_cocktail_shadow",
+    "desc":             "Cocktail Name Shadow",
+    "x":                ">>w_%50",
+    "y":                ">>h_%60 + 7",
+    "align":            "center",
+    "anchor":           "mm",
+    "text":             "$var_cocktail_name",
+    "color":            "#000000",
+    "font_size":        120,
+    "font":             "Stone Serif Semibold"
+},
+{
+    "type":             "text",
+    "desc":             "Cocktail Name",
+    "y":                ">>h_%60",
+    "color":            "#FFFFFF",
+    "font_size":        125,
+    "logic":            "COPY#EMPTY#text_cocktail_shadow"
+}
+```
