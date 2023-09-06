@@ -8,12 +8,12 @@
 
 # Objects
 
-[Ellipse](Object-Ellipse.md)
+[Ellipse](Object-Ellipse)
 
-[Image](Object-Image.md)
+[Image](Object-Image)
 
-[Polygon](Object-Polygon.md)
+[Polygon](Object-Polygon)
 
-[Rectangle](Object-Rectangle.md)
+[Rectangle](Object-Rectangle)
 
-[Text](Object-Text.md)
+[Text](Object-Text)
