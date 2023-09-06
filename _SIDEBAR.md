@@ -1,6 +1,6 @@
 # Overview
 
-[Home](Welcome-to-the-Yoshida-wiki.md)
+[Home](Home)
 
 [Design Custom Cards](Design-Custom-Cards)
 
