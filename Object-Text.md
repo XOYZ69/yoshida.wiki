@@ -1,5 +1,7 @@
 The text object is used to draw text.
 
+## Example
+
 The text object looks as the following:
 
 ```json

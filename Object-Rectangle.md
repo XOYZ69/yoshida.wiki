@@ -1,5 +1,7 @@
 The rectangle object is used to draw rectangles or squares.
 
+## Example
+
 The rectangle object looks as the following:
 
 ```json

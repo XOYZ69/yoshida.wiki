@@ -1,5 +1,7 @@
 The polygon object is used to draw all kinds of polygons that contain at least 2 points.
 
+## Example
+
 The polygon object looks as the following:
 
 ```json
