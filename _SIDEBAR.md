@@ -17,3 +17,7 @@
 [Rectangle](Object-Rectangle)
 
 [Text](Object-Text)
+
+# Configuration
+
+[settings.config.json](settings.config.json.md)

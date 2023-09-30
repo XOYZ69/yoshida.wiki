@@ -55,3 +55,9 @@ Yoshida is a card creating software designed for giving users the most flexiblit
     ```
 
 6. The finished images are created in the folder `data/output/card_set`
+
+## Configuration
+
+The goal of Yoshida is to be highly configurable. If you want or need to change any settings have a look into the settings files. You can find them under `data/settings/*`.
+
+The main configuration is the `system.config.json`. To get a clear view what all theese settings mean have a look [here](settings.config.json).
