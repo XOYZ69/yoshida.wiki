@@ -1,0 +1,93 @@
+# Command Line
+
+The `yoshida` tool checks projects, renders cards and formats files. It never uses the network except to download `https://` images while rendering, and it can be run offline.
+
+```text
+yoshida check  <project>  [--format text|json]
+yoshida render <project>  [--set NAME] [--card ID] [--out DIR]
+                          [--date YYYY-MM-DD] [--16bit] [--preview]
+                          [--offline] [--format text|json]
+yoshida fmt    <project or file>  [--check]
+yoshida version
+```
+
+`<project>` is a [project folder](Project-Layout-and-Manifest). Run `yoshida` with no arguments (or `yoshida help`) to print the usage text.
+
+## `yoshida check`
+
+Loads the manifest, every design and every card file, and reports every problem. Nothing is rendered. For each set it prints the design, the card file and the number of cards, then a summary:
+
+```text
+set tour: designs/tour.design.json, 2 card(s)
+0 error(s), 0 warning(s), 0 hint(s)
+```
+
+## `yoshida render`
+
+Renders cards to PNG files at `<out>/<set>/<card id>.png`. A project with several sets (one per card file, see [Project Layout and Manifest](Project-Layout-and-Manifest)) renders all of them unless you pick one.
+
+| Option | Meaning |
+| --- | --- |
+| `--set NAME` | Render only this set. An unknown name lists the available sets and exits with status 2 |
+| `--card ID` | Render only the card with this id |
+| `--out DIR` | Output folder. Default: `<project>/out` |
+| `--date YYYY-MM-DD` | Value of `render.date` in expressions. Default: today. Pass it to make a render reproducible |
+| `--16bit` | Write 16-bit-per-channel PNGs (default is 8-bit) |
+| `--preview` | A missing or undecodable image becomes a placeholder and a warning instead of an error |
+| `--offline` | Do not download `https://` and `http://` images |
+| `--format json` | Print one JSON document (diagnostics, sets, written files) instead of text |
+
+Rendering starts only when loading reported zero errors. If errors remain, nothing is written and the tool says so.
+
+### Images from the web
+
+Image paths that are `https://` or `http://` URLs are downloaded once per run. Use `--offline` to forbid that (a URL is then an error 4001, or a placeholder with `--preview`). Behind a TLS-intercepting proxy the download can fail; use `--offline` with local files.
+
+### Reproducible output
+
+The same project, card data and `--date` give the same pixels on every platform and in every front end. Without `--date`, `render.date` is today's date.
+
+### JSON output
+
+```sh
+yoshida render my-cards --format json
+```
+
+```json
+{
+  "diagnostics": [],
+  "sets": [{ "name": "core", "design": "designs/monster.design.json", "cards": 12, "ok": true }],
+  "written": ["my-cards/out/core/001.png"]
+}
+```
+
+The shape of each diagnostic is described in [Diagnostics](Diagnostics#json-shape).
+
+## `yoshida fmt`
+
+Rewrites JSON files into the canonical layout (the same rules the editor uses; see [Formatting and Schemas](Formatting-and-Schemas)). Give it a project folder or a single file.
+
+```sh
+yoshida fmt examples            # rewrite
+yoshida fmt examples --check    # list files that would change, change nothing
+```
+
+With `--check` the exit status is 1 if any file is not formatted, which is what [CI](CI-and-Deployment) uses.
+
+## Exit status
+
+| Status | Meaning |
+| --- | --- |
+| 0 | No errors (warnings and hints do not count) |
+| 1 | Errors were reported, or `fmt --check` found unformatted files, or the project folder could not be opened |
+| 2 | Usage error (bad option, unknown command, unknown set) |
+
+## Examples
+
+```sh
+# render the first card of a set, 16-bit, fixed date
+yoshida render my-cards --set core --card 001 --16bit --date 2026-01-01 --out build
+
+# validate in a script and fail the build on errors
+yoshida check my-cards || exit 1
+```

@@ -1,63 +1,51 @@
-# Welcome to the Yoshida wiki!
+<img src="images/logo.png" alt="yoshida" width="320">
 
-Yoshida is a card creating software designed for giving users the most flexiblity with their designs. From different colors, fonts or sizes. With Yoshida you can do it all.
+# yoshida wiki
 
-**Disclaimer:** Yoshida is not released as a version 1.0 which means there can be big changes to the way your layout is created. Especially the logic section needs some optimizations. If you find a bug or are in need a special feature do not hesitate to [create a new issue](https://github.com/XOYZ69/Yoshida/issues/new/choose) to mention it.
+yoshida turns a **design** (layers, parameters and expressions in a JSON file) and a table of **card data** into finished card images. One core renders everything, and three front ends use it: a command-line tool, a visual editor that runs in the browser, and a small server.
 
-**Disclaimer:** This wiki is still being worked on and is not yet up to date to the master branch.
+This wiki documents version 0.4.0 of the tool and version 1 of the file format.
 
-[![Minimum Python Version](https://img.shields.io/badge/Required_python_version-3.10_+-blue.svg)](https://www.python.org/downloads/release/python-3100/)
+> Disclaimer: If you are searching for the old python version please check out [0.3.1-python](https://github.com/XOYZ69/yoshida/releases/tag/0.3.1-python)
 
-## Setup
+## Start here
 
-1. Clone the repo or download the newest release from the [release page](https://github.com/XOYZ69/Yoshida/releases).
+| I want to...                         | Read                                                       |
+| ------------------------------------ | ---------------------------------------------------------- |
+| Try it and render my first card      | [Getting Started](Getting-Started)                         |
+| Render from a script or CI           | [Command Line](Command-Line)                               |
+| Host the editor for myself or a team | [Server and Docker](Server-and-Docker)                     |
+| Learn how a project is laid out      | [Project Layout and Manifest](Project-Layout-and-Manifest) |
+| Design a card by hand                | [Designs](Designs), [Params](Params), [Layers](Layers)     |
+| Use the visual editor                | [Builder](Builder)                                         |
+| Fix an error message                 | [Diagnostics](Diagnostics)                                 |
 
-    ```
-    gh repo clone XOYZ69/Yoshida
-    ```
-    or
-    ```
-    git clone https://github.com/XOYZ69/Yoshida
-    ```
-    
-    The newest release can be found here:
+## The file format
 
-    [![Current Yoshida Version](https://img.shields.io/github/v/release/XOYZ69/Yoshida.svg?sort=semver)](https://github.com/XOYZ69/Yoshida/releases/latest)
+- [Project Layout and Manifest](Project-Layout-and-Manifest)
+- [Designs](Designs)
+- [Params](Params)
+- Layers: [overview](Layers), [rect](Layer-Rect), [ellipse](Layer-Ellipse), [polygon](Layer-Polygon), [text](Layer-Text), [image](Layer-Image), [group](Layer-Group), [divider](Layer-Divider)
+- [Repeat](Repeat), [Extends](Extends), [Effects](Effects)
+- Expressions: [overview](Expressions), [literals and units](Expressions-Literals-and-Units), [names and references](Expressions-Names-and-References), [operators](Expressions-Operators), [functions](Expressions-Functions), [templates](Expressions-Templates), [list lookup by key](Expressions-List-Lookup)
+- [Card Data](Card-Data) (JSON and CSV)
+- [Rendering Model](Rendering-Model)
+- [Diagnostics](Diagnostics) and the list of error codes
+- [Formatting and Schemas](Formatting-and-Schemas), [Limits and Versioning](Limits-and-Versioning)
 
-2. Create your own card design (wiki entries will follow) or use an exisiting one in the folder ```data/card_designs```.
+## The tools
 
-    ```
-    Yoshida/
-        data/
-            card_designs/
-                designs.json
-    ```
+- [Getting Started](Getting-Started), [Command Line](Command-Line), [Server and Docker](Server-and-Docker)
+- The visual editor: [Builder](Builder), [Canvas](Builder-Canvas), [Layers](Builder-Layers), [Inspector](Builder-Inspector), [Params](Builder-Params), [Card data](Builder-Card-Data), [Files](Builder-Files), [Problems](Builder-Problems), [Expression editor](Builder-Expression-Editor), [Shortcuts](Builder-Shortcuts)
+- [Saving, Images and Privacy](Saving-Images-and-Privacy)
+- [Examples](Examples)
 
-3. Add a new card set in `data/card_sets` for your card design or use an existing one.
+## For contributors
 
-    ```
-    Yoshida/
-        data/
-            card_sets/
-                set.json
-    ```
+- [Building from Source](Building-from-Source)
+- [CI and Deployment](CI-and-Deployment)
+- [Architecture](Architecture), [WASM Interface](WASM-Interface), [Server API](Server-API)
+- [Known Gaps](Known-Gaps)
+- [Third-Party Notices](Third-Party-Notices)
 
-4. Edit the `setup_example.py` to include ` test_card_creation_basis(card_set = your_card_set, show = False)`
-    
-    `card_set` is the name of your card set
-    
-    `show` is a boolean defining if you want to open your exported card instantly or only save it in the `data/output` folder.
-
-5. Call your function from the file and run it with `python setup_example.py` or simply call `pytest -rA setup_example.py` to run all tests.
-
-    ```
-    test_card_creation_basic(card_set = your_card_set, show = True)
-    ```
-
-6. The finished images are created in the folder `data/output/card_set`
-
-## Configuration
-
-The goal of Yoshida is to be highly configurable. If you want or need to change any settings have a look into the settings files. You can find them under `data/settings/*`.
-
-The main configuration is the `system.config.json`. To get a clear view what all theese settings mean have a look [here](settings.config.json).
+![A card rendered from the feature-tour example](images/tour-blue.png)

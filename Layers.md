@@ -1,0 +1,75 @@
+# Layers
+
+The design's `layers` array is drawn in order: the first layer is at the bottom, the last on top. Each layer has a type.
+
+| Type | What it is |
+| --- | --- |
+| [`rect`](Layer-Rect) | Rectangle with optional rounded corners, fill and stroke |
+| [`ellipse`](Layer-Ellipse) | Ellipse filling a box |
+| [`polygon`](Layer-Polygon) | Closed or open shape through points |
+| [`text`](Layer-Text) | Text with wrapping, alignment, auto-shrink |
+| [`image`](Layer-Image) | PNG, JPEG, WebP, GIF or BMP picture |
+| [`group`](Layer-Group) | Holds other layers and draws them as one picture |
+| [`divider`](Layer-Divider) | Draws nothing; organises the layer list in the editor |
+
+## Fields every layer has
+
+| Field | Kind | Default | Meaning |
+| --- | --- | --- | --- |
+| `id` | ident | required | Unique in the whole design (also across groups), error 1108 otherwise |
+| `type` | enum | required | One of the types above |
+| `note` | text literal | | Comment |
+| `visible` | bool | `true` | `false`: the layer is not drawn, but its values can still be referenced |
+| `opacity` | number | `1` | 0 to 1, multiplies the layer's alpha |
+| `rotate` | number | `0` | Degrees clockwise, taken modulo 360. See below |
+| `anchor` | enum | `top-left` | Which point of the layer `at` or `box.x`/`box.y` refers to. See below |
+| `repeat` | object | | Draw once per iteration, see [Repeat](Repeat) |
+| `extends` | ident | | Start from another layer's fields, see [Extends](Extends) |
+| `effects` | array | `[]` | See [Effects](Effects) |
+
+Unknown fields are error 1101, with a "did you mean" hint when a known field is one edit away.
+
+Each of `visible`, `opacity` and `rotate` accepts a literal or an [expression](Expressions), so they can depend on params: `"visible": "foil"`, `"opacity": "foil ? 1 : 0.4"`.
+
+## `id`
+
+An identifier: lowercase letters, digits and underscores, not starting with a digit. Layers are referenced from other layers as `@id` (see [Names and references](Expressions-Names-and-References)). Renaming a layer in the editor updates every reference.
+
+## `anchor`
+
+`anchor` says which point of the layer the position refers to.
+
+```text
+top-left      top      top-right
+left        center     right
+bottom-left  bottom    bottom-right
+```
+
+Text layers also allow `baseline-left`, `baseline` and `baseline-right`, which use the first line's baseline. A baseline anchor on any other type is error 1103.
+
+Examples: a rect with `"anchor": "center"` and `box.x`, `box.y` set to `50%` is centred on the canvas; a text layer with `"anchor": "baseline"` sits on the line given by `at.y`.
+
+`polygon` and `group` layers have no `anchor`. (Polygon points are absolute canvas coordinates; groups have no position of their own.)
+
+## `rotate`
+
+Degrees, clockwise.
+
+- Box layers (`rect`, `ellipse`, `image`) turn around their anchor point (`box.x`, `box.y`).
+- Text turns around `at`.
+- Polygons turn around the centre of their bounds.
+- Groups turn around the centre of the group's bounds.
+
+Rotation is applied when the layer is composited, after [effects](Effects). `@layer.bounds.*` always describes the **unrotated** layer so references and alignment stay simple; `@layer.rotate` gives the angle. A rotated label can follow another layer with `"rotate": "@ribbon.rotate"`.
+
+## Drawing order and references
+
+Drawing order is always array order. References between layers may point forward or backward: the core orders evaluation by dependency and reports cycles as error 3004. A layer inside a group is an ordinary layer and can be referenced from anywhere.
+
+## Coordinates
+
+Floating-point pixels, origin top-left, y pointing down. Numbers can use units (`50%`, `10vw`, `20vh`), see [Literals and units](Expressions-Literals-and-Units).
+
+## Layer limits
+
+At most 500 layers are drawn per card after [repeat](Repeat) expansion (error 5001). See [Limits and Versioning](Limits-and-Versioning).

@@ -1,0 +1,34 @@
+# Expressions: Templates
+
+`text` and `path` fields are **templates**: literal text with `{expression}` holes.
+
+```json
+"text": "Level {level} {upper(card_type)}"
+"src": "assets/images/attributes/attribute-{attribute}.png"
+```
+
+- `{{` and `}}` produce literal braces: `"{{not a hole}}"`.
+- A hole holds any [expression](Expressions), including names, operators and function calls: `{fmt(price, 2)}`, `{foil ? 'FOIL' : ''}`, `{stats.Speed}`.
+- Where `text` fields can contain `\n`, it forces a line break.
+
+## How values are converted
+
+| Value | Becomes |
+| --- | --- |
+| number | The shortest decimal that round-trips: `5`, `0.5`, never `5.0` |
+| bool | `true` or `false` |
+| text | unchanged |
+| color | `#RRGGBBAA` (8-bit) |
+| list or list item | error 3003; use a field or an index |
+
+Use `fmt(number, decimals)` when you need a fixed number of digits.
+
+## `path` fields
+
+A `path` field is a template whose result must be a project path or an `https://` URL: image `src`. Because the path is built at render time, the check "does the file exist" also happens at render time, per card (error 4001).
+
+When you rename or move a file in the editor, templates that build paths from params cannot be rewritten automatically; the Files tab lists them first so you can fix them by hand. See [Builder: Files](Builder-Files).
+
+## No concatenation operator
+
+There is no `+` for text. Combine pieces with a template: `"{first} {last}"`.

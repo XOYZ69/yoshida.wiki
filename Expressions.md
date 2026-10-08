@@ -1,0 +1,51 @@
+# Expressions
+
+Almost every value in a design can be an **expression**: a small formula that reads params, other layers and the canvas. Expressions have no assignments, no loops and no side effects, and are checked for types when the design loads, before anything is drawn.
+
+```json
+"box": { "x": "50% + (i - (level - 1) / 2) * 56", "y": "@title.bounds.bottom + 50", "w": 48, "h": "auto" }
+"fill": "foil ? #F5C542 : accent"
+"text": "{upper(title)} · {fmt(cost, 1)} pts"
+```
+
+## Value kinds
+
+Every field has one of these kinds. The kind decides how a JSON value in that field is read.
+
+| Kind | JSON number | JSON bool | JSON string means |
+| --- | --- | --- | --- |
+| `number` | literal | error | expression yielding a number |
+| `bool` | error | literal | expression yielding a bool |
+| `color` | error | error | expression yielding a color (a hex literal is a valid expression) |
+| `text` | error | error | [template](Expressions-Templates) |
+| `path` | error | error | template; the result must be a project path or `https://` URL |
+| `enum(...)` | error | error | one of the listed words, literal only |
+| `ident` | error | error | an identifier `[a-z_][a-z0-9_]*`, literal only |
+
+A wrong JSON type is error 1103. A number field accepts a plain JSON number (`120`) as well as a string expression (`"120 + 10"`).
+
+## Types
+
+Expressions have the types number, bool, text, color, image, list and list item. There is no implicit conversion: `'5' + 1` is a type error (3003).
+
+## The pages
+
+| Page | Covers |
+| --- | --- |
+| [Literals and units](Expressions-Literals-and-Units) | numbers, strings, booleans, colors, `%`, `vw`, `vh` |
+| [Names and references](Expressions-Names-and-References) | params, loop names, `canvas`, `card`, `render`, `@layer` references |
+| [Operators](Expressions-Operators) | precedence, arithmetic, comparison, logic, `? :` |
+| [Functions](Expressions-Functions) | `min`, `clamp`, `round`, `fmt`, `mix`, `avg_color`, ... |
+| [Templates](Expressions-Templates) | `{expression}` holes in `text` and `path` fields |
+| [List lookup by key](Expressions-List-Lookup) | `stats.Speed`, `stats["Speed"]` |
+
+## Determinism
+
+The same project, card data and `render.date` always produce the same pixels in every build (WebAssembly, CLI, server). Expressions have no clock, no randomness, no network and no file access.
+
+## Errors
+
+- Syntax errors are 3001, unknown names or functions 3002 (with a "did you mean" hint), type mismatches and wrong function arguments 3003, reference cycles 3004, references to repeated layers 3005, units in the wrong place 3006.
+- Division by zero (3103), a list index out of range (3102), a list key that does not exist (3104) and a negative width or height (3101) can only be found while drawing a specific card, so they are reported at render time with the card's id.
+
+See [Diagnostics](Diagnostics). In the editor, expression fields are small code editors with highlighting, completion and a reference: [Builder: Expression editor](Builder-Expression-Editor).
