@@ -29,7 +29,7 @@ Renders cards to PNG files at `<out>/<set>/<card id>.png`. A project with severa
 | Option | Meaning |
 | --- | --- |
 | `--set NAME` | Render only this set. An unknown name lists the available sets and exits with status 2 |
-| `--card ID` | Render only the card with this id |
+| `--card ID` | Render only the card with this id (the card's `id` in the card data, such as `road-trip`, not its title or index). Combine it with `--set` when several sets have a card with that id |
 | `--out DIR` | Output folder. Default: `<project>/out` |
 | `--date YYYY-MM-DD` | Value of `render.date` in expressions. Default: today. Pass it to make a render reproducible |
 | `--16bit` | Write 16-bit-per-channel PNGs (default is 8-bit) |
@@ -37,7 +37,20 @@ Renders cards to PNG files at `<out>/<set>/<card id>.png`. A project with severa
 | `--offline` | Do not download `https://` and `http://` images |
 | `--format json` | Print one JSON document (diagnostics, sets, written files) instead of text |
 
-Rendering starts only when loading reported zero errors. If errors remain, nothing is written and the tool says so.
+### Where the files go
+
+The output folder is named after the **set**. For a JSON card file that is not listed in `yoshida.json`, the set name is the card file's name up to the first dot (`cards/boards.cards.json` is set `boards`; `deck.v2.cards.json` is set `deck`). The `name` field inside the card file does not change it. A set listed in the manifest uses its `name` there. See [Project Layout and Manifest](Project-Layout-and-Manifest#sets).
+
+```sh
+yoshida render examples/board-game --card road-trip --out out
+# wrote out/boards/road-trip.png (2340 x 1654)
+```
+
+### Errors while rendering
+
+Rendering starts only when loading reported zero errors. If loading reports errors, nothing is written and the tool says so.
+
+Some errors can only be found while a card is drawn, because they depend on its values: a missing image (4001), an index out of range (3102), more than 500 visible layers (5001, see [Repeat](Repeat#the-layer-limit)). `yoshida check` does not report them. A layer that fails is skipped and the rest of the card is still drawn and written, so `wrote …` can appear for a card that also has an error. The summary counts the errors and the exit status is 1. Use `--format json` and look at the `card` field of each diagnostic to find the cards concerned.
 
 ### Images from the web
 

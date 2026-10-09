@@ -9,7 +9,11 @@
 
 - `{{` and `}}` produce literal braces: `"{{not a hole}}"`.
 - A hole holds any [expression](Expressions), including names, operators and function calls: `{fmt(price, 2)}`, `{foil ? 'FOIL' : ''}`, `{stats.Speed}`.
-- Where `text` fields can contain `\n`, it forces a line break.
+- A newline character forces a line break in `text` fields, whether it is written in the template or comes from a param value.
+
+### Line breaks in values
+
+In JSON, `\n` inside a string *is* a newline character. So a `text` param whose default or card value is `"one\ntwo"` breaks the line, just like a template `"text": "one\ntwo"`. A double-escaped `"one\\ntwo"` is a backslash followed by `n`, and is drawn literally as `one\ntwo`. In a CSV cell, type a real line break inside a quoted cell.
 
 ## How values are converted
 

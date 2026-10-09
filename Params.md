@@ -19,6 +19,14 @@ Params are the inputs a card can set. Each one has a name and a type. Layers rea
 
 A param name follows the identifier rule `[a-z_][a-z0-9_]*` (lowercase letters, digits and underscores, not starting with a digit). It must not be a reserved word (`canvas`, `render`, `card`, `true`, `false`, `and`, `or`, `not`) or a [function name](Expressions-Functions); that is error 1106.
 
+| Name | Valid? |
+| --- | --- |
+| `title`, `c_start`, `tile_num`, `stat2`, `_tmp` | yes |
+| `tile_Num`, `Title` | no: uppercase letters |
+| `2nd`, `tile-num` | no: starts with a digit, contains `-` |
+
+The same rule applies to the loop names in [`repeat`](Repeat) (`index`, `item`), where a bad name is error 1103.
+
 Params and layers live in separate namespaces, because layer references always start with `@`. A param called `background` and a layer called `background` can coexist.
 
 ## Types
@@ -46,7 +54,7 @@ Params and layers live in separate namespaces, because layer references always s
 | `min`, `max` | number, integer | Inclusive range (error 2002 when a card is outside it) |
 | `max_length` | text | Maximum characters (error 2002) |
 | `options` | enum | Non-empty array of strings |
-| `item` | list | Object of field name to scalar type (`number`, `integer`, `text`, `bool`, `color`) |
+| `item` | list | Object of field name to scalar type (`number`, `integer`, `text`, `bool`, `color`). Other types (`enum`, `image`, `list`) are error 1103 |
 
 A param with neither `default` nor `required: true` is error 1107.
 
@@ -71,6 +79,12 @@ In card data:
 ```
 
 Fields an item does not give take the zero value of their type (`0`, `""`, `false`, `#00000000`).
+
+Item fields are scalar types only:
+
+- There are **no `enum` fields** in list items. Use a `text` field; a typo such as `"shortcuts"` instead of `"shortcut"` is not an error, it simply matches none of your conditions.
+- Item fields have **no defaults, `min`, `max` or `options`** of their own; a missing field is the zero value.
+- A list `default` and a card's value **replace each other**: when a card sets the list, the default is not used at all, not even for items the card leaves out. A card cannot change just one item of the default list; it gives the whole list.
 
 You can use a list three ways:
 

@@ -24,9 +24,16 @@ Moves and resizes keep how the value was written (a number stays a number, a per
 
 The canvas snaps to the canvas edges and centre and to other layers. Hold <kbd>Ctrl</kbd> to place freely, without snapping.
 
-## Zoom
+## Zoom and pan
 
-<kbd>Ctrl</kbd>+wheel or the corner buttons zoom; **Fit** fits the card to the panel. The picture size and render time are shown under the canvas.
+- <kbd>Ctrl</kbd>+wheel (or a pinch on a touchpad) zooms **toward the pointer**: the point of the card under the mouse stays where it is.
+- The corner buttons zoom out (−) and in (+) around the middle of the canvas panel; the percentage sets 100 %.
+- **Fit** fits the card to the panel and centres it. It stays fitted when the panel or window changes size, until you zoom or pan.
+- Hold the **middle mouse button** and drag to move the view. It works anywhere over the canvas, also over layers, and does not select or move anything; the cursor shows a grabbing hand while you drag.
+- The **wheel** moves the view up and down (<kbd>Shift</kbd>+wheel: sideways) once the card is zoomed; a fitted card does not move.
+- A strip of the card always stays in view; **Fit** brings it back.
+
+Zoom goes from 5 % to 800 %. The picture size and render time are shown under the canvas.
 
 ## Right-click
 

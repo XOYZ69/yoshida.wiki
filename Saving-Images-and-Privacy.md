@@ -34,6 +34,10 @@ Images are added with:
 
 They are copied into the project as `assets/images/<name>` (or the folder chosen in the [Files tab](Builder-Files)) and referenced by that **project path**, never by a path on your computer. URLs (`https://…`) work too; the browser downloads them from that site, which must allow it with CORS headers. See [Layer: image](Layer-Image).
 
+## PNG files
+
+Every PNG that yoshida writes (command line, editor, server) contains only the image: no text chunks, no project, card or user data, no timestamp and no color profile. There is also no resolution (dpi) entry, so programs that print it pick their own scale; print at the size you planned for (for example 100 % for the [board game](Example-Board-Game)). Output is 8-bit RGBA, or 16-bit with `--16bit`. There is no PDF output.
+
 ## Privacy
 
 - **Nothing is sent to a server.** Rendering runs in the browser (WebAssembly), and projects live in the browser's storage.

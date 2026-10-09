@@ -26,7 +26,9 @@ On macOS use <kbd>Cmd</kbd> where the table says <kbd>Ctrl</kbd>. Shortcuts that
 | <kbd>Alt</kbd>+click | Pick the layer underneath |
 | Hold <kbd>Ctrl</kbd> while dragging | Move without snapping |
 | <kbd>Shift</kbd> while rotating | 15° steps |
-| <kbd>Ctrl</kbd>+wheel | Zoom |
+| <kbd>Ctrl</kbd>+wheel or pinch | Zoom toward the pointer |
+| Middle mouse button drag | Move the view (also over layers) |
+| Wheel / <kbd>Shift</kbd>+wheel | Move the view up and down / sideways (when not fitted) |
 | Right-click | Layer menu, or add menu on empty space |
 | Drag a number label sideways | Scrub the value |
 

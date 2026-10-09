@@ -9,6 +9,21 @@
 
 `label2` is drawn at `x: 40, y: 146` with the same size and color.
 
+## A hidden base layer
+
+The base does not have to be drawn. A layer with `"visible": false` is not drawn, but other layers can extend it and reference it with `@`, so it works as a template:
+
+```json
+{ "id": "tile_base", "type": "rect", "visible": false,
+  "box": { "x": "65 + i * 170", "y": 65, "w": 160, "h": 160 },
+  "repeat": { "each": "tiles", "item": "t", "index": "i" } },
+{ "id": "tile_shadow", "type": "rect", "extends": "tile_base", "visible": true,
+  "box": { "x": "71 + i * 170", "y": 71 }, "fill": "#00000033" },
+{ "id": "tile_bg", "type": "rect", "extends": "tile_base", "visible": true, "fill": "c_plain" }
+```
+
+Both tiles inherit `box` and `repeat` from `tile_base` and set `visible` back to `true`. Hidden layers do not count toward the [500-layer limit](Repeat#the-layer-limit). The [board game example](Example-Board-Game) is built this way.
+
 ## Merging rules
 
 - Objects (`box`, `at`, `stroke`, `repeat`) merge **key by key**: giving only `at.y` keeps the base layer's `at.x`.

@@ -21,7 +21,7 @@ Plus the [fields every layer has](Layers).
 
 | Field | Kind | Default | Meaning |
 | --- | --- | --- | --- |
-| `text` | text ([template](Expressions-Templates)) | required | Content. `\n` forces a line break |
+| `text` | text ([template](Expressions-Templates)) | required | Content. A newline forces a line break, also when it comes from a param value (see [line breaks in values](Expressions-Templates#line-breaks-in-values)) |
 | `at` | `{ x, y }`, number | required | The anchor point |
 | `font` | ident | `default` | Key of the design's [`fonts`](Designs#fonts) (error 4004 if missing) |
 | `size` | number | `16` | Font size in pixels (em height) |
@@ -55,6 +55,10 @@ The anchor refers to the bounding box of the **whole text block** (all lines). `
 With `max_width` or `max_height`, the size shrinks from `size` in steps of 0.5 px (a binary search) until the text block fits, but not below `min_size`. Wrapping is redone at every size. If the text still does not fit at `min_size`, it is drawn at `min_size` and warning 3203 is reported. `@layer.size` gives the size that was actually used.
 
 Use it for titles that must stay on one line: `"max_width": "80%"` with a `min_size` you can live with.
+
+The size is found for each text on its own. In a [repeated](Repeat) text layer every iteration shrinks separately, so a long label next to a short one ends up smaller, and a label that wraps to two lines with `max_height` may shrink while a one-line label keeps `size`. There is no option to give all iterations the same (smallest) size; if they must match, pick a `size` that fits the longest text.
+
+There is no text outline or text stroke.
 
 ## Truncation with `max_lines`
 

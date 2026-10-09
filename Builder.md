@@ -37,7 +37,7 @@ Every panel can be resized: drag the lines between the left panel, the canvas, t
 
 ## Pages
 
-- [Canvas](Builder-Canvas): selecting, moving, resizing, rotating, snapping, zoom
+- [Canvas](Builder-Canvas): selecting, moving, resizing, rotating, snapping, zoom and pan
 - [Layers](Builder-Layers): the layer tree, groups, dividers, the layer menu
 - [Inspector](Builder-Inspector): fields, align and distribute, design settings
 - [Params](Builder-Params): editing params, groups, enum options

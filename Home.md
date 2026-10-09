@@ -38,7 +38,7 @@ This wiki documents version 0.4.0 of the tool and version 1 of the file format.
 - [Getting Started](Getting-Started), [Command Line](Command-Line), [Server and Docker](Server-and-Docker)
 - The visual editor: [Builder](Builder), [Canvas](Builder-Canvas), [Layers](Builder-Layers), [Inspector](Builder-Inspector), [Params](Builder-Params), [Card data](Builder-Card-Data), [Files](Builder-Files), [Problems](Builder-Problems), [Expression editor](Builder-Expression-Editor), [Shortcuts](Builder-Shortcuts)
 - [Saving, Images and Privacy](Saving-Images-and-Privacy)
-- [Examples](Examples)
+- [Examples](Examples), [board game example](Example-Board-Game)
 
 ## For contributors
 

@@ -5,6 +5,7 @@
 - [Command Line](Command-Line)
 - [Server and Docker](Server-and-Docker)
 - [Examples](Examples)
+  - [Board game](Example-Board-Game)
 
 **Format**
 - [Project Layout and Manifest](Project-Layout-and-Manifest)
