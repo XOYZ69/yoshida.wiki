@@ -18,7 +18,11 @@ How a card becomes pixels.
 
 ## Output
 
-PNG, RGBA, **8-bit or 16-bit** per channel (`--16bit`). Files are named `<set>/<card id>.png`.
+PNG, RGBA, **8-bit or 16-bit** per channel (`--16bit`), with the resolution when `canvas.dpi` is set. Files are named `<set>/<card id>.png`. Or one PDF per set, one page per card, with the bleed and trim boxes from `canvas.bleed`, and optionally crop marks. See [Command Line](Command-Line#pdf).
+
+## Text
+
+Text uses the layer's font; characters it has no glyph for come from the bundled default font, then from the bundled symbol font. An outline (`stroke`) is drawn under the letters from a distance field of each glyph. See [Layer: text](Layer-Text).
 
 ## Determinism
 
@@ -26,8 +30,8 @@ The same project, card data and `render.date` always produce the same pixels, in
 
 ## What happens to a bad card
 
-Errors found at load time stop the render. Errors that depend on a card's values (a missing key, an index out of range, division by zero, a missing image) are reported for that card at render time; the cards without problems are still rendered by the CLI. The server answers 422 with the diagnostics and no zip if any card has an error.
+Errors found at load time stop the render. Errors that depend on a card's values (a missing key, an index out of range, division by zero, a missing image, too many layers) are reported for that card; `yoshida check` finds them by evaluating every card without drawing. When rendering, the failing layer is skipped and the rest of the card is still drawn and written, marked as written with errors; the other cards are rendered normally by the CLI. The server answers 422 with the diagnostics and no zip if any card has an error.
 
 ## Limits
 
-Canvas up to 10000 x 10000 pixels, 500 layers per card after repeat expansion, 1000 iterations per repeat, images up to 50 megapixels, 10000 cards per set. See [Limits and Versioning](Limits-and-Versioning).
+Canvas up to 10000 x 10000 pixels, 500 visible layers per card after repeat expansion, 1000 iterations per repeat, images up to 50 megapixels, 10000 cards per set. See [Limits and Versioning](Limits-and-Versioning).

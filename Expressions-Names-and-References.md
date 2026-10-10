@@ -3,17 +3,19 @@
 | Name | Type | Meaning |
 | --- | --- | --- |
 | a param name | the param's type | The card's value, or the default |
-| loop names | number / item | From [`repeat`](Repeat): the index, and the current item with `each` |
+| loop names | number / item | From [`repeat`](Repeat): the index, and the current item with `each`; also those of the [repeated groups](Layer-Group#repeat) around the layer |
+| a constant | the constant's type | From [`consts`](Expressions-Constants-and-Functions) |
 | `canvas.w`, `canvas.h` | number | Canvas size in pixels |
 | `card.id` | text | The card's id |
 | `render.index` | number | 0-based position of the card in its set |
 | `render.date` | text | ISO date `YYYY-MM-DD`, chosen once by whoever starts the render (`--date` on the CLI) |
 | `@<layer_id>.<field>` | the field's type | Another layer's evaluated field |
 | `@<layer_id>.bounds.<f>` | number | The layer's final pixel bounds |
+| `@<layer_id>[n].<field>` | the field's type | Iteration `n` of a repeated layer (or of the repeated group around it) |
 | `list[n]`, `item.field` | | Indexing (0-based) and field access |
 | `list.Key`, `list["Key"]` | | [Lookup by key](Expressions-List-Lookup) |
 
-Reserved names that cannot be params: `canvas`, `render`, `card`, `true`, `false`, `and`, `or`, `not`, and every [function name](Expressions-Functions).
+Reserved names that cannot be params, constants or functions: `canvas`, `render`, `card`, `true`, `false`, `and`, `or`, `not`, and every [built-in function name](Expressions-Functions).
 
 ## Layer references
 
@@ -27,7 +29,9 @@ Layer references always start with `@`, so params and layer ids live in separate
 
 References between layers may point forward or backward. The core orders evaluation by dependency; a cycle is error 3004. Drawing order is always the array order, independent of references.
 
-An unknown layer or field is error 3002 with a "did you mean" hint. A layer that uses [`repeat`](Repeat) cannot be referenced (error 3005); a [divider](Layer-Divider) cannot be referenced at all (3002). Layers inside groups can be referenced from anywhere.
+An unknown layer or field is error 3002 with a "did you mean" hint. A layer that uses [`repeat`](Repeat) has no single position: read one iteration with `@layer[n].field` (without an index it is error 3005), see [Repeat](Repeat#reading-one-iteration). Inside a [repeated group](Layer-Group#repeat), references between its layers mean the same iteration. A [divider](Layer-Divider) cannot be referenced at all (3002). Other layers inside groups can be referenced from anywhere.
+
+Positions read from another layer (`bounds.*`, `box.x`, `box.y`, `at.x`, `at.y`) are given in the coordinate frame of the reading layer: inside a [translated group](Layer-Group#translate) they are relative to its origin.
 
 ### Bounds
 
@@ -50,7 +54,7 @@ These fields of a layer can be read (when the layer has them):
 | `bounds.left`, `.top`, `.right`, `.bottom`, `.w`, `.h`, `.cx`, `.cy` | number |
 | `box.x`, `box.y`, `box.w`, `box.h` | number |
 | `at.x`, `at.y` | number |
-| `stroke.width`, `stroke.color` | number, color (zero width / transparent when there is no stroke) |
+| `stroke.width`, `stroke.color` | number, color (zero width / transparent when there is no stroke); also the outline of a text layer |
 | `opacity`, `rotate` | number |
 | `visible` | bool |
 | `fill`, `color` | color |

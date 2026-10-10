@@ -5,7 +5,7 @@
 | Method and path         | Request                                                                    | Response                                                                               |
 | ----------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `GET /api/capabilities` |                                                                            | `{ "version", "format", "render", "max_cards", "max_body_mb" }`                        |
-| `POST /api/render`      | `{ "files": { path: base64 }, "set", "date", "format": "png" \| "png16" }` | `application/zip` with `<set>/<card id>.png`, or 422 with `{ "error", "diagnostics" }` |
+| `POST /api/render`      | `{ "files": { path: base64 }, "set", "date", "format": "png" \| "png16" \| "pdf" }` | `application/zip` with `<set>/<card id>.png` (or `application/pdf` for `pdf`), or 422 with `{ "error", "diagnostics" }` |
 | `GET /*`                |                                                                            | Static files from `--web`                                                              |
 
 The editor shows the "on server" choice only when `capabilities.render` is `true`.
@@ -31,11 +31,11 @@ Request body (JSON):
 | `files`  | Object of project path to **base64-encoded** file content. The whole project: manifest, designs, card files, images, fonts. Paths must stay inside the project |
 | `set`    | Name of the set to render. **Required in practice**: an omitted or unknown name is 404                                                                         |
 | `date`   | Value of `render.date`. Default `1970-01-01` when omitted, so pass it for meaningful dates                                                                     |
-| `format` | `png` (8-bit, default) or `png16`                                                                                                                              |
+| `format` | `png` (8-bit, default), `png16`, or `pdf` (one PDF, one page per card)                                                                                         |
 
 Response:
 
-- **200** `application/zip` (stored, not compressed) with one `<set>/<card id>.png` per card and `Content-Disposition: attachment; filename="<set>.zip"`.
+- **200** `application/zip` (stored, not compressed) with one `<set>/<card id>.png` per card and `Content-Disposition: attachment; filename="<set>.zip"`. With `"format": "pdf"`: `application/pdf`, `filename="<set>.pdf"`, one page per card (see [Command Line: PDF](Command-Line#pdf)).
 - **422** `application/json` `{ "error": "the project has errors", "diagnostics": [...] }` when loading or rendering reported errors. No zip is produced. Diagnostics are described in [Diagnostics](Diagnostics#json-shape).
 
 Other statuses (all with `{ "error": "..." }`):

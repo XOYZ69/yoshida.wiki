@@ -49,7 +49,7 @@ Text layers also allow `baseline-left`, `baseline` and `baseline-right`, which u
 
 Examples: a rect with `"anchor": "center"` and `box.x`, `box.y` set to `50%` is centred on the canvas; a text layer with `"anchor": "baseline"` sits on the line given by `at.y`.
 
-`polygon` and `group` layers have no `anchor`. (Polygon points are absolute canvas coordinates; groups have no position of their own.)
+`polygon` and `group` layers have no `anchor`. (Polygon points are absolute coordinates; groups have no position of their own, but can move what is inside with [`translate`](Layer-Group#translate).) A polygon drawn from a preset [`shape`](Layer-Polygon#preset-shapes) uses `box` and `anchor` like a rect.
 
 ## `rotate`
 
@@ -64,7 +64,7 @@ Rotation is applied when the layer is composited, after [effects](Effects). `@la
 
 ## Drawing order and references
 
-Drawing order is always array order. References between layers may point forward or backward: the core orders evaluation by dependency and reports cycles as error 3004. A layer inside a group is an ordinary layer and can be referenced from anywhere.
+Drawing order is always array order. References between layers may point forward or backward: the core orders evaluation by dependency and reports cycles as error 3004. A layer inside a group is an ordinary layer and can be referenced from anywhere; inside a [repeated group](Layer-Group#repeat) pick the iteration with `@layer[n]`.
 
 ## Coordinates
 
@@ -72,4 +72,4 @@ Floating-point pixels, origin top-left, y pointing down. Numbers can use units (
 
 ## Layer limits
 
-At most 500 layers are drawn per card after [repeat](Repeat) expansion (error 5001). See [Limits and Versioning](Limits-and-Versioning).
+At most 500 visible layers are drawn per card after [repeat](Repeat) expansion (error 5001); hidden layers do not count. See [the layer limit](Repeat#the-layer-limit).

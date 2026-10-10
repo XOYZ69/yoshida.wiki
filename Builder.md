@@ -9,7 +9,7 @@ The editor opens in **Builder** mode: a visual editor for designs and card data.
 | Area | What it is | Page |
 | --- | --- | --- |
 | Top bar | Project menu, **+ Design**, **Upload image**, **Add files**, **Builder / Advanced (JSON)**, undo and redo, **Save to folder**, **Export zip** | [Saving, Images and Privacy](Saving-Images-and-Privacy) |
-| Toolbar | Add a layer, pick the **Design** and the **Card**, export **PNG** or **ZIP** | below |
+| Toolbar | Add a layer, pick the **Design** and the **Card**, export **PNG**, **ZIP** or **PDF**, **Check all** cards | below |
 | Left panel | **Layers**, **Params**, **Card data**, **Files** tabs | [Layers](Builder-Layers), [Params](Builder-Params), [Card data](Builder-Card-Data), [Files](Builder-Files) |
 | Canvas | The live card with selection, move, resize, rotate | [Canvas](Builder-Canvas) |
 | Right panel | The inspector for the selected layer, or the design settings | [Inspector](Builder-Inspector) |
@@ -22,7 +22,8 @@ Every panel can be resized: drag the lines between the left panel, the canvas, t
 - **Add a layer**: rect, ellipse, text, image or polygon. The new layer is centred and placed above the selected layer.
 - **Design** picks the design being edited (with its card count and card file). **+ Design** in the top bar creates a blank design with its own card file.
 - **Card** picks the card shown in the preview. The arrows step through the cards; the middle opens a searchable list that stays fast with thousands of cards. At its bottom, **Browse** opens the [card browser](Builder-Card-Data#browse).
-- **PNG** exports the card you see; **ZIP** exports all cards of the set.
+- **PNG** exports the card you see; **ZIP** exports all cards of the set as PNG files; **PDF** exports all cards of the set as one PDF, one page per card, with crop marks when the design has a `canvas.bleed` (see [Command Line: PDF](Command-Line#pdf)).
+- **Check all** evaluates every card of the set without drawing it and shows what it finds in the [Problems panel](Builder-Problems): errors that only some cards have, such as too many layers or a missing image.
 
 ## How edits are written
 

@@ -3,10 +3,11 @@
 The `yoshida` tool checks projects, renders cards and formats files. It never uses the network except to download `https://` images while rendering, and it can be run offline.
 
 ```text
-yoshida check  <project>  [--format text|json]
+yoshida check  <project>  [--set NAME] [--card ID] [--format text|json]
 yoshida render <project>  [--set NAME] [--card ID] [--out DIR]
                           [--date YYYY-MM-DD] [--16bit] [--preview]
-                          [--offline] [--format text|json]
+                          [--offline] [--pdf] [--crop-marks]
+                          [--format text|json]
 yoshida fmt    <project or file>  [--check]
 yoshida version
 ```
@@ -15,11 +16,11 @@ yoshida version
 
 ## `yoshida check`
 
-Loads the manifest, every design and every card file, and reports every problem. Nothing is rendered. For each set it prints the design, the card file and the number of cards, then a summary:
+Loads the manifest, every design and every card file, and reports every problem. When loading found no errors, it then **evaluates every card without drawing it**, which finds the problems that depend on card data: the [layer limit](Repeat#the-layer-limit), a missing image file, an index or key that does not exist, a division by zero. `https://` images are not downloaded by `check`. `--set` and `--card` limit which cards are evaluated. For each set it prints the design, the card file and the number of cards, then a summary:
 
 ```text
 set tour: designs/tour.design.json, 2 card(s)
-0 error(s), 0 warning(s), 0 hint(s)
+0 error(s), 0 warning(s), 0 hint(s), 2 card(s) checked
 ```
 
 ## `yoshida render`
@@ -35,7 +36,9 @@ Renders cards to PNG files at `<out>/<set>/<card id>.png`. A project with severa
 | `--16bit` | Write 16-bit-per-channel PNGs (default is 8-bit) |
 | `--preview` | A missing or undecodable image becomes a placeholder and a warning instead of an error |
 | `--offline` | Do not download `https://` and `http://` images |
-| `--format json` | Print one JSON document (diagnostics, sets, written files) instead of text |
+| `--pdf` | Write one PDF per set, `<out>/<set>.pdf`, one page per card, instead of PNG files. See [PDF](#pdf) |
+| `--crop-marks` | Put each card on a white sheet with crop marks at the trim line (`canvas.bleed` inside the edge). Works for PNG and PDF |
+| `--format json` | Print one JSON document (diagnostics, sets, written files, files with errors) instead of text |
 
 ### Where the files go
 
@@ -50,7 +53,26 @@ yoshida render examples/board-game --card road-trip --out out
 
 Rendering starts only when loading reported zero errors. If loading reports errors, nothing is written and the tool says so.
 
-Some errors can only be found while a card is drawn, because they depend on its values: a missing image (4001), an index out of range (3102), more than 500 visible layers (5001, see [Repeat](Repeat#the-layer-limit)). `yoshida check` does not report them. A layer that fails is skipped and the rest of the card is still drawn and written, so `wrote …` can appear for a card that also has an error. The summary counts the errors and the exit status is 1. Use `--format json` and look at the `card` field of each diagnostic to find the cards concerned.
+Some errors can only be found while a card is evaluated, because they depend on its values: a missing image (4001), an index out of range (3102), more than 500 visible layers (5001, see [Repeat](Repeat#the-layer-limit)). `yoshida check` finds them before you render. When rendering, a layer that fails is skipped and the rest of the card is still drawn and written, and the tool says so:
+
+```text
+wrote out/deck/bigshown.png (400 x 300) with 1 error(s): parts of the card are missing
+1 error(s), 0 warning(s), 0 hint(s), 3 card(s) rendered, 1 with errors
+```
+
+The exit status is 1. With `--format json`, the files are listed in `written` and again in `with_errors`, and the `card` field of each diagnostic names the card.
+
+### PDF
+
+```sh
+yoshida render examples/board-game --out out --pdf
+# wrote out/boards.pdf (3 page(s))
+```
+
+- One page per card, in card order; `--card` and `--set` pick cards as for PNG.
+- The page size is the canvas at `canvas.dpi` (a 2340 px wide card at 200 dpi is 297 mm). Without `canvas.dpi`, one pixel is one point (1/72 inch).
+- The card is the BleedBox, and the TrimBox is `canvas.bleed` inside it, so print dialogs and print shops know where to cut. With `--crop-marks` the page grows by a margin with the marks.
+- The card is stored as an 8-bit image with transparency.
 
 ### Images from the web
 
@@ -70,7 +92,8 @@ yoshida render my-cards --format json
 {
   "diagnostics": [],
   "sets": [{ "name": "core", "design": "designs/monster.design.json", "cards": 12, "ok": true }],
-  "written": ["my-cards/out/core/001.png"]
+  "written": ["my-cards/out/core/001.png"],
+  "with_errors": []
 }
 ```
 

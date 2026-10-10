@@ -26,7 +26,7 @@ Both tiles inherit `box` and `repeat` from `tile_base` and set `visible` back to
 
 ## Merging rules
 
-- Objects (`box`, `at`, `stroke`, `repeat`) merge **key by key**: giving only `at.y` keeps the base layer's `at.x`.
+- Objects (`box`, `at`, `stroke`, `repeat`, `arc`, `shape`) merge **key by key**: giving only `at.y` keeps the base layer's `at.x`.
 - Everything else is **replaced**: giving `effects` replaces the whole effects list.
 - `id`, `extends` and `note` are never inherited.
 - Both layers must have the same `type`. A mismatch (including a group, or a divider as the base) is error 1112.

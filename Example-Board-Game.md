@@ -25,24 +25,22 @@ There is no `yoshida.json`: the JSON card file names its design, and the set is 
 
 ## How it is built
 
-- **Canvas**: 2340 x 1654 px, which is A4 landscape at 200 dpi. yoshida has no page size or dpi setting, so the size was chosen by hand and written in the design's `note`. Print the PNG at 100 % scale.
-- **Tiles** come from a [list param](Params#lists) `tiles` with the item fields `kind` (text), `text` (text) and `n` (integer). The list runs clockwise from the top-left corner; the first item is START, the last FINISH. `n` is the number of steps for `back` and `forward` and the target tile for `shortcut`.
-- **The ring** is one [`repeat`](Repeat) over `tiles` per tile layer. The grid position is computed from the index with nested ternaries, for example `"x": "65 + (i <= 12 ? i : (i <= 20 ? 12 : (i <= 32 ? 32 - i : 0))) * 170 + 6"` (13 x 9 tiles of 170 px).
-- **A hidden base layer**: `tile_base` has `"visible": false` and holds the box, radius and `repeat`. `tile_shadow` and `tile_bg` [extend](Extends#a-hidden-base-layer) it and set `visible` back to `true`.
-- **Tile kinds**: the background color is a chain of ternaries over `t.kind` and the `c_*` color params. Each icon is its own repeated polygon layer with `"visible": "t.kind == 'skip'"` and so on, so only one icon per tile is drawn.
-- **Text** shrinks to fit the tile (`wrap`, `max_width`, `max_height`, `min_size`), see [Layer: text](Layer-Text#auto-shrink).
+- **Canvas**: 2340 x 1654 px with `"dpi": 200`, which is A4 landscape. PNG and PDF files carry the size, so the board prints at 100 % without guessing. `yoshida render examples/board-game --pdf` gives one PDF with a page per board.
+- **Tiles** come from a [list param](Params#lists) `tiles` with the item fields `kind`, `text` and `n`. `kind` is an [enum item field](Params#item-fields) (`start`, `finish`, `plain`, `safe`, `skip`, `back`, `forward`, `shortcut`, `dare`, default `plain`), so a typo in card data is error 2006. The list runs clockwise from the top-left corner; the first item is START, the last FINISH. `n` is the number of steps for `back` and `forward` and the target tile for `shortcut`.
+- **One tile is one repeated group.** The group `tile` [repeats](Layer-Group#repeat) over `tiles`, and its `translate` puts each iteration at its place in the ring with two [functions](Expressions-Constants-and-Functions), `tile_x(i)` and `tile_y(i)` (13 x 9 tiles of 170 px). The layers inside use tile coordinates, 0 to 170, and read their own tile's values (`t.kind`, `t.text`).
+- **A hidden base layer**: inside the tile, `tile_base` has `"visible": false` and holds the box and radius. `tile_shadow` and `tile_bg` [extend](Extends#a-hidden-base-layer) it and set `visible` back to `true`.
+- **Icons**: each tile kind has a polygon icon with `"visible": "t.kind == 'skip'"` and so on, inside the group `tile_icon`. Its `translate` moves the icon left when the tile also shows a number, using the function `has_n(t.kind)`.
+- **Tile kinds**: the background color is a chain of ternaries over `t.kind` and the `c_*` color params.
+- **Text** shrinks to fit the tile (`wrap`, `max_width`, `max_height`, `min_size`), and `"shrink_group": "tile_text"` gives every tile the same size, the smallest any tile needs. See [Layer: text](Layer-Text#auto-shrink).
 - **Themes**: the `c_*` color params (paper, ink, frame, panel, text, accent, and one per tile kind) are grouped as "Theme colors", so a card is a theme.
 - **Rules** are a `text` param whose default contains JSON newlines (`"1. ...\n2. ..."`), which become line breaks. See [line breaks in values](Expressions-Templates#line-breaks-in-values).
-- **The tile guide** repeats over a second list param, `legend`.
+- **The tile guide** repeats over a second list param, `legend`, whose `kind` field is an enum too.
 
-## Limits it runs into
+The design is 585 lines after `yoshida fmt` and can be edited by hand or in the editor.
 
-- **Layer budget.** Every tile draws 4 to 6 visible layers (shadow, background, number, text, plus an icon and the `n` badge on special tiles), about 250 per card in total. The limit is 500 visible layers per card and is checked at render time, not by `check`; see [Repeat](Repeat#the-layer-limit). A board with many more tiles, or another decoration per tile, does not fit.
-- **Repeated formulas.** A group cannot `repeat` and has no local coordinates, and there are no named constants, so every tile layer repeats the position formula, and each polygon point repeats it again. The design is long (736 lines after `yoshida fmt`) and easier to generate with a script than to edit by hand.
-- **No links between tiles.** A repeated layer cannot be referenced (error 3005), so a shortcut cannot draw an arrow to its target tile; the tile shows the target number instead.
-- **`kind` is free text.** List items cannot have `enum` fields, so a typo in `kind` silently draws a plain tile.
-- **Whole lists per card.** A card's `tiles` replaces the default list completely, so every card lists all 40 tiles.
-- **Text sizes differ.** Every tile's text shrinks on its own, so a one-line label can be larger than the two-line label next to it.
-- **Icons are polygons.** Bebas has no arrow or star glyphs and there is no symbol font, dashed line or arc, so the icons are drawn as polygons.
+## Ideas to take it further
 
-These are listed in [Known Gaps](Known-Gaps).
+- **Links between tiles.** A shortcut tile can draw an arrow to its target with an [indexed reference](Repeat#reading-one-iteration) and an open polygon with `"arrow": "end"`: `[["@tile_bg[i].bounds.cx", "@tile_bg[i].bounds.bottom"], ["@tile_bg[t.n - 1].bounds.cx", "@tile_bg[t.n - 1].bounds.top"]]`, dashed with `"dash": [10, 6]`. The example does not, because the arrows would cross the rules panel.
+- **Symbol glyphs instead of polygons.** Arrows, stars and dice faces now come from the bundled symbol font when the layer font lacks them, so `"text": "★"` works with Bebas.
+- **Boards that share a layout.** Give `tiles` a default list and let each card change only some tiles: `"tiles": { "11": { "kind": "safe" } }`. See [Params](Params#changing-single-items-of-the-default).
+- **Layer budget.** A tile draws 6 to 8 visible layers (the tile group, shadow, background, number, text, the icon group and the icon or number on special tiles), about 330 per card. The limit is 500 visible layers per card; `yoshida check` reports cards over it. See [Repeat](Repeat#the-layer-limit).

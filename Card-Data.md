@@ -36,6 +36,14 @@ A list param holds an array of objects:
   "ingredients": [ { "amount": "50", "unit": "ml", "name": "White rum" } ] }
 ```
 
+or an object that changes single items of the param's default list, by position (0-based), keeping the rest:
+
+```json
+{ "id": "variant", "tiles": { "11": { "kind": "safe" } } }
+```
+
+See [Params: changing single items](Params#changing-single-items-of-the-default). Items are checked field by field; an [enum item field](Params#item-fields) with a value that is not one of its options is error 2006.
+
 ## CSV: `*.cards.csv`
 
 ```csv
@@ -52,7 +60,8 @@ id,title,author,text
 ```
 
 - An **empty cell** means "use the default".
-- `number` and `integer` cells use `.` as the decimal separator; `bool` cells are `true` or `false`; `list` cells hold a **JSON array**. Colors and enums are plain text.
+- `number` and `integer` cells use `.` as the decimal separator; `bool` cells are `true` or `false`; `list` cells hold a **JSON array** (or an object of changes). Colors and enums are plain text.
+- A line break inside a quoted cell is a line break in the value (and in a text layer that shows it).
 - A syntax problem in the file, a missing header row, or a row with a different number of fields than the header is error 1202.
 - Unknown header names are warning 2001, as in JSON.
 

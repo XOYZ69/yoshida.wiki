@@ -6,38 +6,31 @@ What does not work yet, so you do not have to find out the hard way.
 
 - **Rich text** (mixed fonts, sizes or colors inside one text layer) is not in the format.
 - **Shared design parts** (`include`) are not in the format.
-- **Per-card layer overrides** are not in the format.
-- **Lists are all or nothing**: a card's list value replaces the default completely; a card cannot override a single item. See [Params](Params#lists).
-- **List item fields are scalar types only** (`number`, `integer`, `text`, `bool`, `color`): no `enum` fields, and no per-field defaults or checks.
-- **Groups cannot `repeat`** and have **no local coordinates** (no group origin or `translate`); layers inside a group use canvas coordinates. See [Layer: group](Layer-Group).
-- **Repeated layers cannot be referenced** (error 3005), not even one iteration, so one tile cannot point at another. See [Repeat](Repeat).
-- There are **no named constants or helper expressions**; a formula used by several layers is written out in each.
-- The **500-layer limit** counts visible layers only and is evaluated at render time per card, so `yoshida check` cannot report it. See [Repeat](Repeat#the-layer-limit).
+- **Per-card layer overrides** are not in the format; cards change params only. (Single items of a default list can be changed, see [Params](Params#changing-single-items-of-the-default).)
+- The **layer limit** is fixed at 500 visible layers per card; it cannot be raised. `yoshida check` finds cards over it. See [Repeat](Repeat#the-layer-limit).
+- A layer inside **two nested repeats** cannot be referenced from outside both (error 3005); an index picks one level only. See [Repeat](Repeat#reading-one-iteration).
+- **Functions** cannot read layers or loop names (pass them as arguments) and cannot call themselves. See [Constants and functions](Expressions-Constants-and-Functions).
+- A typo in a word compared with an **enum** value inside an expression (`t.kind == 'saef'`) is not reported; card values of enum params and enum item fields are checked.
 
 ## Drawing
 
-- No **dashed or dotted strokes**, no line caps or joins: `stroke` is only `color` and `width`.
-- No **arcs** or curves; build round shapes from ellipses or polygons.
-- No **text outline** or text stroke.
-- No **symbol font** is bundled; missing glyphs are drawn as boxes (warning 4003). Icons are polygons or images.
-- Auto-shrink works **per text**, so repeated texts can end up at different sizes; there is no way to share one size.
+- **Emoji** and color fonts are not drawn; characters without a glyph in the font, the default font and the bundled symbol font are boxes (warning 4003).
+- Polygon strokes always have **round joins and ends**; there are no miter or bevel joins and no square caps.
+- Text outlines cannot be dashed.
 
 ## Output
 
-- PNG only, with **no dpi metadata** and no other metadata. No **PDF** output, no bleed or crop marks, no page sizes. See [Saving, Images and Privacy](Saving-Images-and-Privacy#png-files).
+- PDF pages hold the card as an 8-bit image (no 16-bit, no vector output). Crop marks are drawn in a white margin; there are no color bars or registration marks.
 
 ## Wishes
 
-Not planned or implemented yet, collected from building the [board game example](Example-Board-Game):
+Not planned or implemented yet:
 
-- A group that can `repeat`, with group-local coordinates.
-- Design-level named constants or expressions (such as `tile_x(i)`).
-- `yoshida check` evaluating the layer limit per card, and the 5001 message naming the layers that use most of the budget.
-- Indexed references to repeated layers (one iteration's position).
-- `enum` fields in list items; overriding single items of a default list.
-- A shared size for repeated auto-shrink texts.
-- Dashed lines, arrows, arcs, text outline, a bundled symbol font.
-- `canvas.dpi` stored in the PNG, bleed and crop marks, PDF output.
+- A configurable layer limit.
+- Checking words compared with enum values in expressions.
+- Emoji and color font support.
+- Miter and bevel line joins.
+- Rich text and shared design parts.
 
 These are candidates for a later 1.x or 2 format. See [Limits and Versioning](Limits-and-Versioning).
 
@@ -51,7 +44,7 @@ These are candidates for a later 1.x or 2 format. See [Limits and Versioning](Li
 
 - Layers inside a **rotated group** show unrotated selection boxes on the canvas.
 - **Groups have no resize handles**; their size comes from their layers.
-- **Repeated layers** are moved as a whole: the offset applies to every iteration.
+- **Repeated layers** are moved as a whole: the offset applies to every iteration. A repeated group with a `translate` is moved by changing the translate.
 - **Polygons** rotate around their bounds centre, which moves when points change.
 
 See [Builder: Canvas](Builder-Canvas).

@@ -69,12 +69,12 @@ The [Problems panel](Builder-Problems) collects them, groups identical problems 
 | 1103 | error | Wrong JSON type for the field's kind, or a word that is not one of an enum's options |
 | 1104 | error | `format` missing |
 | 1105 | error | Unsupported `format` version |
-| 1106 | error | Param name collides with a reserved word or function |
+| 1106 | error | Param, constant or function name is invalid, or collides with a reserved word, a built-in function or another name |
 | 1107 | error | Param has neither `default` nor `required` |
 | 1108 | error | Duplicate or invalid layer id |
-| 1109 | error | Polygon has fewer than 3 points |
+| 1109 | error | Polygon has fewer than 3 points (2 for an open polygon) |
 | 1110 | error | Image `w` and `h` both `auto` |
-| 1111 | error | `repeat` needs exactly one of `count` / `each` |
+| 1111 | error | `repeat` needs exactly one of `count` / `each`; a polygon needs exactly one of `points` / `shape` |
 | 1112 | error | `extends` across different layer types (including a group), or of a divider |
 | 1201 | error | File not found |
 | 1202 | error | CSV syntax error (also a missing header row, or a row with the wrong number of fields) |
@@ -98,11 +98,11 @@ The [Problems panel](Builder-Problems) collects them, groups identical problems 
 | 3001 | error | Expression syntax error |
 | 3002 | error | Unknown name or function |
 | 3003 | error | Type mismatch or wrong function arguments |
-| 3004 | error | Reference or `extends` cycle |
-| 3005 | error | Reference to a repeated layer |
+| 3004 | error | Reference or `extends` cycle (also: an iteration reading a later one, a group's `translate` reading a layer inside it) |
+| 3005 | error | Reference to a repeated layer without an iteration index, or into nested repeats |
 | 3006 | error | Unit not valid in this field |
 | 3101 | error | Negative width or height (at render time) |
-| 3102 | error | List index out of range (at render time) |
+| 3102 | error | List index or iteration index out of range (at render time) |
 | 3103 | error | Division by zero (at render time) |
 | 3104 | error | List lookup by a key no item has (at render time) |
 | 3201 | warning | Text truncated by `max_lines` |
@@ -115,7 +115,7 @@ The [Problems panel](Builder-Problems) collects them, groups identical problems 
 | --- | --- | --- |
 | 4001 | error | Image not found or unreachable (placeholder in preview) |
 | 4002 | error | Image could not be decoded |
-| 4003 | warning | Font lacks glyphs for some characters (drawn as boxes) |
+| 4003 | warning | Neither the font nor the bundled fallback fonts have glyphs for some characters (drawn as boxes) |
 | 4004 | error | Font name not declared in `fonts` |
 | 4005 | warning | Font file missing or not a TrueType/OpenType font; the default font is used |
 
@@ -123,7 +123,7 @@ The [Problems panel](Builder-Problems) collects them, groups identical problems 
 
 | Code | Severity | Meaning |
 | --- | --- | --- |
-| 5001 | error | A limit was exceeded: canvas size, layers after repeat, repeat iterations, group nesting, cards per set, image size. See [Limits and Versioning](Limits-and-Versioning) |
+| 5001 | error | A limit was exceeded: canvas size, layers after repeat (the message names the layers that use most of it), repeat iterations, group nesting, cards per set, image size. See [Limits and Versioning](Limits-and-Versioning) |
 
 ## Common fixes
 
@@ -134,7 +134,8 @@ The [Problems panel](Builder-Problems) collects them, groups identical problems 
 | `1108` | Two layers with the same id, maybe in different groups | Rename one (the editor updates references) |
 | `3002 unknown name` | Typo in a param or `@layer` | Check [Names and references](Expressions-Names-and-References) |
 | `3003` in a text | A list or item inside `{...}` | Use a field or an index |
-| `3005` | Referencing a layer that uses `repeat` | Reference a group around it, or a non-repeated layer |
+| `3005` | Referencing a layer that uses `repeat` | Pick an iteration, `@layer[0].bounds.cx`, or reference a group around it |
+| `5001 ... visible layers after repeat` | A card draws more than 500 layers | Hide variants with `visible`, see [the layer limit](Repeat#the-layer-limit) |
 | `3006` | `%` in `size`, `radius`, ... | Use `vw` or `vh` |
 | `3104` | `stats.Speed` on a card without that key | Add the item, or check spelling and case |
 | `4001` | Image path wrong, URL unreachable | Fix the path; with `--preview` you get a placeholder |

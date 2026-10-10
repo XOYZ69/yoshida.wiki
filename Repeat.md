@@ -53,15 +53,28 @@ A card with `level` 3 gets three stars, centred as a row.
 
 ## Rules
 
-- The `repeat` expressions themselves see params only (not the loop names).
+- The `repeat` expressions themselves see params, [constants](Expressions-Constants-and-Functions) and the loop names of the [repeated groups](Layer-Group#repeat) around the layer, not the layer's own loop names.
 - Loop names follow the same rule as [param names](Params#names), `[a-z_][a-z0-9_]*`, and must not be reserved words (error 1103): `"index": "tile"` and `"index": "row_2"` work, `"index": "Tile"` does not.
 - More than **1000 iterations** is error 5001.
 - A card may draw at most **500 layers** after expansion. See [the layer limit](#the-layer-limit) below.
-- A repeated layer **cannot be referenced** from other layers with `@` (error 3005), because it has no single position. There is no way to read one iteration (such as "the position of tile 12"); compute it from the same formula instead. Reference a non-repeated layer, or a [group](Layer-Group) that contains the repeated layers: `@group.bounds.*` covers all iterations.
-- A [group](Layer-Group) cannot have `repeat` (error 1101). To repeat a set of shapes, repeat each layer with the same position formula; [`extends`](Extends) from a hidden base layer saves retyping the shared fields.
-- Each iteration of a text layer with auto-shrink (`max_width`, `max_height`) gets its own size, so neighbouring repeated texts can end up at different sizes (a long label shrinks, a short one keeps `size`). There is no way to make all iterations use the smallest size.
+- A repeated layer has no single position, so `@layer.field` is error 3005. Read one iteration with an index, see [reading one iteration](#reading-one-iteration); `@group.bounds.*` of a [group](Layer-Group) around the repeated layers covers all iterations.
+- A [group](Layer-Group#repeat) can repeat too: everything inside is drawn once per iteration, as one unit, with its own origin (`translate`).
+- Each iteration of a text layer with auto-shrink (`max_width`, `max_height`) gets its own size, unless the layer has a [`shrink_group`](Layer-Text#auto-shrink), which gives every iteration the smallest size.
 - [`extends`](Extends) merges `repeat` key by key like other objects.
 - In the editor, a repeated layer is moved as a whole: the offset applies to every iteration.
+
+## Reading one iteration
+
+`@layer[n].field` reads iteration `n` (0-based) of a repeated layer, or of the [repeated group](Layer-Group#repeat) the layer is in:
+
+```json
+"y": "@stat_name[0].bounds.top"
+"points": [["@tile_bg[i].bounds.cx", "@tile_bg[i].bounds.bottom"], ["@tile_bg[t.n - 1].bounds.cx", "@tile_bg[t.n - 1].bounds.bottom"]]
+```
+
+- `n` is any number expression; it is rounded down. An iteration that does not exist is error 3102 when the card is rendered.
+- An iteration may read the iterations **before** it of its own layer, for stacking: `"y": "i == 0 ? 100 : @row[i - 1].bounds.bottom + 8"`. Reading a later one is a cycle (error 3004).
+- A layer that is not repeated has no index (error 3003). Inside the same repeated group, references without an index mean the same iteration. A layer inside two nested repeats the reader is not in cannot be referenced (error 3005).
 
 ## The layer limit
 
@@ -71,6 +84,12 @@ A card may draw at most 500 layers. The count is taken while the card is drawn:
 - A visible group counts as one, plus its visible layers. The layers of a hidden group do not count.
 - Hidden layers do not count. Layers that are visible but lie outside the canvas do count.
 
-Because it depends on card data, the limit is evaluated **at render time, per card**, not by `yoshida check`: `check` can report 0 errors for a project whose biggest card fails to render. The error 5001 (`more than 500 layers after repeat`) names the layer that crossed the line, which is not necessarily the layer that uses most of the budget. The layers up to the limit are still drawn and the PNG is still written; the run ends with exit status 1. See [Command Line](Command-Line#yoshida-render).
+Because it depends on card data, the limit is evaluated **per card**: `yoshida check` evaluates every card (without drawing) and reports it for the cards that go over, and so does **Check all** in the editor. The message gives the total and the layers that use most of it:
 
-To stay under the limit, render your largest card while you work, keep variants as hidden iterations, and count roughly *visible layers per item x items*. The [board game example](Example-Board-Game) draws 4 to 6 visible layers per tile, about 250 layers per card for 40 tiles and the panel.
+```text
+error[5001]: card bigshown: 631 visible layers after repeat, the limit is 500; most: 'many' 600, 'few' 30, 'last' 1
+```
+
+When rendering, the layers up to the limit are still drawn and the card is written, marked `with 1 error(s): parts of the card are missing`, and the run ends with exit status 1. See [Command Line](Command-Line#errors-while-rendering).
+
+To stay under the limit, keep variants as hidden iterations and count roughly *visible layers per item x items*. The [board game example](Example-Board-Game) draws 6 to 8 per tile (the repeated tile group, its icon group and their visible layers), about 330 per card.

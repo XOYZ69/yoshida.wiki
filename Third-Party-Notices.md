@@ -9,6 +9,7 @@
 | stb_image, stb_truetype (Sean Barrett) | PNG, JPEG, GIF and BMP decoding; font rendering | Public domain or MIT |
 | simplewebp (Miku AuahDark) | WebP decoding | BSD-3-Clause (notice in `src/c/simplewebp.h`) |
 | Lato (Łukasz Dziedzic) | Bundled default font | SIL Open Font License 1.1 (`src/core/assets/OFL.txt`) |
+| Noto Sans Symbols 2 (The Noto Project Authors), subset | Bundled fallback font for arrows, shapes, stars and other symbols | SIL Open Font License 1.1 (`src/core/assets/NotoSansSymbols2-OFL.txt`) |
 | Svelte | Web editor UI | MIT |
 | CodeMirror 6, Lezer | Code editor in the Advanced view and the expression fields | MIT |
 | fflate | Zip files in the browser | MIT |

@@ -38,6 +38,7 @@ Expressions have the types number, bool, text, color, image, list and list item.
 | [Functions](Expressions-Functions) | `min`, `clamp`, `round`, `fmt`, `mix`, `avg_color`, ... |
 | [Templates](Expressions-Templates) | `{expression}` holes in `text` and `path` fields |
 | [List lookup by key](Expressions-List-Lookup) | `stats.Speed`, `stats["Speed"]` |
+| [Constants and functions](Expressions-Constants-and-Functions) | `consts` and `functions` of a design: named values and formulas |
 
 ## Determinism
 
@@ -45,7 +46,7 @@ The same project, card data and `render.date` always produce the same pixels in 
 
 ## Errors
 
-- Syntax errors are 3001, unknown names or functions 3002 (with a "did you mean" hint), type mismatches and wrong function arguments 3003, reference cycles 3004, references to repeated layers 3005, units in the wrong place 3006.
-- Division by zero (3103), a list index out of range (3102), a list key that does not exist (3104) and a negative width or height (3101) can only be found while drawing a specific card, so they are reported at render time with the card's id.
+- Syntax errors are 3001, unknown names or functions 3002 (with a "did you mean" hint), type mismatches and wrong function arguments 3003, reference cycles 3004, references to repeated layers without an iteration index 3005, units in the wrong place 3006.
+- Division by zero (3103), a list or iteration index out of range (3102), a list key that does not exist (3104) and a negative width or height (3101) can only be found while evaluating a specific card, so they are reported with the card's id, by `yoshida check` (which evaluates every card) and when rendering.
 
 See [Diagnostics](Diagnostics). In the editor, expression fields are small code editors with highlighting, completion and a reference: [Builder: Expression editor](Builder-Expression-Editor).

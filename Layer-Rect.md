@@ -20,7 +20,7 @@ Plus the [fields every layer has](Layers).
 | `box` | `{ x, y, w, h }`, all number | required | Position and size. `x`, `y` refer to the point chosen by `anchor` |
 | `fill` | color | `#FFFFFFFF` (opaque white) | Use `#00000000` for no fill |
 | `radius` | number | `0` | Corner radius in pixels |
-| `stroke` | `{ color, width }` | none | Outline |
+| `stroke` | `{ color, width, dash }` | none | Outline |
 
 ## Box
 
@@ -33,6 +33,12 @@ A negative width or height is error 3101 at render time.
 The stroke is drawn **centred on the edge**, so half of the width lies outside the box. `color` defaults to opaque black and `width` to `1` when left out.
 
 A rect with only a stroke (an outline frame) needs `"fill": "#00000000"`.
+
+`dash` makes the stroke dashed: lengths in pixels, on, off, on, off... (`[12, 6]`; a list with an odd number of values repeats twice). Dash ends are round, and dashes follow rounded corners. Every value can be an expression.
+
+```json
+"stroke": { "color": "#2B2B3A", "width": 4, "dash": [14, 8] }
+```
 
 ## Reading values
 

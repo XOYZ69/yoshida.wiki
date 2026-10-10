@@ -54,7 +54,7 @@ Params and layers live in separate namespaces, because layer references always s
 | `min`, `max` | number, integer | Inclusive range (error 2002 when a card is outside it) |
 | `max_length` | text | Maximum characters (error 2002) |
 | `options` | enum | Non-empty array of strings |
-| `item` | list | Object of field name to scalar type (`number`, `integer`, `text`, `bool`, `color`). Other types (`enum`, `image`, `list`) are error 1103 |
+| `item` | list | Object of field name to field type: `number`, `integer`, `text`, `bool`, `color`, or `{ "type": ..., "options": [...], "default": ... }` for enum fields and defaults. `image` and `list` fields are error 1103. See [lists](#lists) |
 
 A param with neither `default` nor `required: true` is error 1107.
 
@@ -78,13 +78,35 @@ In card data:
 { "id": "001", "stats": [ { "name": "Speed", "value": 8 }, { "name": "Power", "value": 3 } ] }
 ```
 
-Fields an item does not give take the zero value of their type (`0`, `""`, `false`, `#00000000`).
+### Item fields
 
-Item fields are scalar types only:
+A field is a type name, or an object with `type`, `options` (enum fields only) and `default`:
 
-- There are **no `enum` fields** in list items. Use a `text` field; a typo such as `"shortcuts"` instead of `"shortcut"` is not an error, it simply matches none of your conditions.
-- Item fields have **no defaults, `min`, `max` or `options`** of their own; a missing field is the zero value.
-- A list `default` and a card's value **replace each other**: when a card sets the list, the default is not used at all, not even for items the card leaves out. A card cannot change just one item of the default list; it gives the whole list.
+```json
+"tiles": {
+  "type": "list",
+  "item": {
+    "kind": { "type": "enum", "options": ["plain", "safe", "skip"], "default": "plain" },
+    "text": "text",
+    "color": { "type": "color", "default": "#7FD1E8" }
+  },
+  "default": []
+}
+```
+
+- An **enum field** must have one of its `options` in every item: `"kind": "shortcuts"` in card data is error 2006 (`item 1 field 'kind': 'shortcuts' is not one of plain, safe, skip`), not a plain tile. In expressions it reads as text: `t.kind == 'safe'`. A typo in the expression itself (`t.kind == 'saef'`) is not found.
+- A field an item leaves out takes the field's `default`; without one, the zero value of its type (`0`, `""`, `false`, `#00000000`), and an enum field its first option.
+- Item fields have no `min`, `max` or `max_length`.
+
+### Changing single items of the default
+
+A card's list value replaces the default list. To change only some items, give an **object of positions** (0-based) instead of an array; the rest of the default stays:
+
+```json
+{ "id": "variant", "tiles": { "11": { "kind": "safe", "text": "Rest stop" }, "20": { "kind": "skip" } } }
+```
+
+Each change sets only the fields it names. A position the default list does not have is error 2006, and so is an object for a list param without a default. In CSV the cell holds the same JSON object. The editor saves card edits this way when the default list has items and the card keeps their number.
 
 You can use a list three ways:
 

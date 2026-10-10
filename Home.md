@@ -27,7 +27,7 @@ This wiki documents version 0.4.0 of the tool and version 1 of the file format.
 - [Params](Params)
 - Layers: [overview](Layers), [rect](Layer-Rect), [ellipse](Layer-Ellipse), [polygon](Layer-Polygon), [text](Layer-Text), [image](Layer-Image), [group](Layer-Group), [divider](Layer-Divider)
 - [Repeat](Repeat), [Extends](Extends), [Effects](Effects)
-- Expressions: [overview](Expressions), [literals and units](Expressions-Literals-and-Units), [names and references](Expressions-Names-and-References), [operators](Expressions-Operators), [functions](Expressions-Functions), [templates](Expressions-Templates), [list lookup by key](Expressions-List-Lookup)
+- Expressions: [overview](Expressions), [literals and units](Expressions-Literals-and-Units), [names and references](Expressions-Names-and-References), [operators](Expressions-Operators), [functions](Expressions-Functions), [templates](Expressions-Templates), [list lookup by key](Expressions-List-Lookup), [constants and functions](Expressions-Constants-and-Functions)
 - [Card Data](Card-Data) (JSON and CSV)
 - [Rendering Model](Rendering-Model)
 - [Diagnostics](Diagnostics) and the list of error codes

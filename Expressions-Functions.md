@@ -18,6 +18,8 @@ Calling an unknown function is error 3002 (with a "did you mean" hint). A wrong 
 
 Function names cannot be used as param names (error 1106).
 
+A design can add its own functions, such as `tile_x(i)`, and named constants: see [Constants and functions](Expressions-Constants-and-Functions).
+
 ## Examples
 
 ```json

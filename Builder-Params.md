@@ -29,7 +29,7 @@ Enum options are edited **one per row**:
 
 ## List params
 
-List params with item fields are edited as a table in the card form, and their item fields (name and type) are edited in the param.
+List params with item fields are edited as a table in the card form. Their item fields are edited in the param: name, type (`text`, `number`, `integer`, `bool`, `color` or `enum`), the options of an enum field (comma separated) and a default for items that leave the field out. See [Params: item fields](Params#item-fields).
 
 ## Related
 

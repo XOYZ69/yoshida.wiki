@@ -17,7 +17,8 @@ Below the list is the form for the selected card, built from the params and show
 
 - A param's note shows as ⓘ next to its name, and under the field while it is being edited.
 - Color params open the color picker, enums a dropdown, image params the image picker (choose an existing file or upload one).
-- List params with item fields are edited as a table.
+- List params with item fields are edited as a table; enum item fields are dropdowns, and new rows start with the fields' defaults.
+- When a list param has a default with items and the card keeps that number of items, the editor saves only the changed items, as an object of positions (`{"11": {"kind": "safe"}}`); otherwise the whole list. See [Params](Params#changing-single-items-of-the-default).
 - Changes are written back into the JSON or CSV card file.
 
 ## Browse

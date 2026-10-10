@@ -13,7 +13,7 @@ yoshida render examples/feature-tour --out out --date 2026-10-08
 | `gamecard-simple` | The simplest useful project: a manifest, a CSV card file, two fonts, `extends` | CSV, listed in `yoshida.json` |
 | `cocktail` | A recipe card with a list param (ingredients), `extends` and an image loaded from a URL | JSON |
 | `yugioh` | A full trading-card design converted from the old Python version: many params in groups, dividers in the layer list, a card frame, `extends`, attributes picked by a template path, a canvas that scales with a param | JSON |
-| `board-game` | A printable A4 party board: a 40-tile ring from one `repeat` over a list param, hidden base layers with `extends`, a theme per card. See [Example: Board Game](Example-Board-Game) | JSON, three boards |
+| `board-game` | A printable A4 party board: a 40-tile ring as one repeated group with `translate`, design functions, an enum list field, a shared text size, `canvas.dpi`, a theme per card. See [Example: Board Game](Example-Board-Game) | JSON, three boards |
 | `unit-test` | A minimal design used for tests | JSON, one empty card |
 
 ## feature-tour
@@ -54,7 +54,7 @@ Uses commercial fonts that are **not redistributable**, so the public web build 
 
 ## board-game
 
-A whole board per card, built from one list param. How it is built and where it hits the format's limits is on its own page: [Example: Board Game](Example-Board-Game).
+A whole board per card, built from one list param. How it is built is on its own page: [Example: Board Game](Example-Board-Game).
 
 ![board-game, road-trip board](images/board-game-road-trip.png)
 

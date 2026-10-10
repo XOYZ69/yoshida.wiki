@@ -33,6 +33,8 @@ Plus the [fields every layer has](Layers).
 | `max_width` | number (x axis) | none | Auto-shrink: the text block may be at most this wide |
 | `max_height` | number (y axis) | none | Auto-shrink: the text block may be at most this tall |
 | `min_size` | number | `8` (or `size` if smaller) | Auto-shrink never goes below this size |
+| `stroke` | `{ color, width }` | none | An outline around the letters, `width` pixels wide, drawn outside them |
+| `shrink_group` | text literal | none | Texts with the same name use one size, see [auto-shrink](#auto-shrink) |
 
 ## Anchor and block size
 
@@ -56,9 +58,25 @@ With `max_width` or `max_height`, the size shrinks from `size` in steps of 0.5 p
 
 Use it for titles that must stay on one line: `"max_width": "80%"` with a `min_size` you can live with.
 
-The size is found for each text on its own. In a [repeated](Repeat) text layer every iteration shrinks separately, so a long label next to a short one ends up smaller, and a label that wraps to two lines with `max_height` may shrink while a one-line label keeps `size`. There is no option to give all iterations the same (smallest) size; if they must match, pick a `size` that fits the longest text.
+The size is found for each text on its own. In a [repeated](Repeat) text layer every iteration shrinks separately, so a long label next to a short one ends up smaller, and a label that wraps to two lines with `max_height` may shrink while a one-line label keeps `size`.
 
-There is no text outline or text stroke.
+To make them match, give the layers the same `shrink_group`. Every text layer with that name, and every iteration of them (also inside [repeated groups](Layer-Group#repeat)), then uses the **smallest** size any of them needed:
+
+```json
+{ "id": "tile_text", "type": "text", "text": "{t.text}", "size": 38, "max_width": 144, "max_height": 66, "min_size": 18, "shrink_group": "tiles" }
+```
+
+`@layer.size` gives the shared size. Hidden iterations do not count.
+
+## Outline
+
+`stroke` draws an outline around every letter, outside it, so the letters keep their shape and the outline makes them stand out on busy backgrounds:
+
+```json
+"color": "#FFD166", "stroke": { "color": "#2B2B3A", "width": 5 }
+```
+
+`color` defaults to opaque black and `width` to `1`. Text outlines cannot be dashed (error 1101). `@layer.stroke.width` and `@layer.stroke.color` can be read.
 
 ## Truncation with `max_lines`
 
@@ -66,7 +84,7 @@ Text that needs more lines than `max_lines` is cut after that many lines and the
 
 ## Fonts
 
-`font` names an entry in the design's `fonts`. See [Designs](Designs#fonts). If the font lacks glyphs for some characters, they are drawn as boxes and warning 4003 is reported.
+`font` names an entry in the design's `fonts`. See [Designs](Designs#fonts). Characters the font has no glyph for are drawn with the bundled default font (Lato), then with the bundled symbol font (a subset of Noto Sans Symbols 2: arrows, geometric shapes, stars ★, check marks ✓, dice faces ⚀ to ⚅, card suits, dingbats). So `"GO → ★"` works with a font that only has letters. Characters none of the three has (emoji, for example) are drawn as boxes and warning 4003 is reported.
 
 ## Text in templates
 

@@ -20,8 +20,12 @@ A design file (`*.design.json`) describes one card layout: the canvas, the fonts
 | `note` | text literal | no | | Comment |
 | `canvas.width`, `canvas.height` | number | yes | | Pixels. May use [params](Params), but not `%` units and not layer references |
 | `canvas.background` | color | no | `#00000000` | Transparent by default |
+| `canvas.dpi` | number | no | none | Print resolution, stored in PNG files and used for the PDF page size. See [Saving, Images and Privacy](Saving-Images-and-Privacy#png-files) |
+| `canvas.bleed` | number | no | `0` | Pixels on every side that are cut off after printing. Crop marks and the PDF trim box sit this far inside the edge |
 | `fonts` | object of name to path | no | `{}` | Font families for text layers |
 | `params` | object of name to param | no | `{}` | See [Params](Params) |
+| `consts` | object of name to value | no | `{}` | Named values. See [Constants and functions](Expressions-Constants-and-Functions) |
+| `functions` | object of name to function | no | `{}` | Named formulas with arguments. See [Constants and functions](Expressions-Constants-and-Functions) |
 | `layers` | array of layers | yes | | Drawn in array order, **first is bottom**. See [Layers](Layers) |
 
 Unknown top-level fields are error 1101.
@@ -52,7 +56,7 @@ The canvas cannot use `%`, `vw` or `vh` (it is being defined, error 3006) and ca
 - A font named `default` is built in (Lato, SIL Open Font License). You may override it by declaring `default` yourself.
 - A text layer picks a font with `"font": "body"`. A name that is not declared is error 4004.
 - A font file that is missing or not a TrueType/OpenType font is warning 4005 and the default font is used for that name.
-- Characters the font does not contain are drawn as boxes, and warning 4003 says so.
+- Characters the font does not contain are drawn with the bundled default font, and if that has none either, with the bundled symbol font (arrows, shapes, stars, check marks, dice faces, dingbats). Only characters none of them has are drawn as boxes, and warning 4003 says so.
 
 See [Layer: text](Layer-Text).
 

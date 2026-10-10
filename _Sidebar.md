@@ -29,6 +29,7 @@
   - [Functions](Expressions-Functions)
   - [Templates](Expressions-Templates)
   - [List lookup](Expressions-List-Lookup)
+  - [Constants and functions](Expressions-Constants-and-Functions)
 - [Card Data](Card-Data)
 - [Rendering Model](Rendering-Model)
 - [Diagnostics](Diagnostics)

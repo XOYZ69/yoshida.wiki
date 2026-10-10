@@ -36,7 +36,26 @@ They are copied into the project as `assets/images/<name>` (or the folder chosen
 
 ## PNG files
 
-Every PNG that yoshida writes (command line, editor, server) contains only the image: no text chunks, no project, card or user data, no timestamp and no color profile. There is also no resolution (dpi) entry, so programs that print it pick their own scale; print at the size you planned for (for example 100 % for the [board game](Example-Board-Game)). Output is 8-bit RGBA, or 16-bit with `--16bit`. There is no PDF output.
+Every PNG that yoshida writes (command line, editor, server) contains only the image: no text chunks, no project, card or user data, no timestamp and no color profile. When the design sets `canvas.dpi`, the resolution is stored too (a `pHYs` chunk), so image viewers and print dialogs know the printed size. Output is 8-bit RGBA, or 16-bit with `--16bit`.
+
+PDF files (the editor's **PDF** button, `yoshida render --pdf`, the server's `"format": "pdf"`) hold the cards as images, one page per card, and the page sizes; nothing else from the project. See [Command Line: PDF](Command-Line#pdf).
+
+### Sizing a card for print
+
+yoshida draws in pixels. Pick the canvas size from the print size, **pixels = millimetres / 25.4 x dpi**, rounded, and write the dpi into `canvas.dpi` so PNG and PDF files carry the printed size.
+
+| Print size | 200 dpi | 300 dpi |
+| --- | --- | --- |
+| A4 landscape, 297 x 210 mm | 2339 x 1654 | 3508 x 2480 |
+| Poker card, 63 x 88 mm | 496 x 693 | 744 x 1039 |
+
+For bleed, add it to the canvas on every side (3 mm at 300 dpi is about 35 px) and set `canvas.bleed` to it. Keep important content inside the trim line. Crop marks (`--crop-marks`, or the editor's PDF export of a design with a bleed) and the PDF trim box sit at that line. Print at 100 % (no "fit to page").
+
+```json
+"canvas": { "width": 814, "height": 1109, "dpi": 300, "bleed": 35 }
+```
+
+That is a 63 x 88 mm poker card with 3 mm bleed: 744 + 2 x 35 by 1039 + 2 x 35 pixels.
 
 ## Privacy
 

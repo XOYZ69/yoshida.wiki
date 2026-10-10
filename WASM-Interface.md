@@ -23,6 +23,8 @@ Typical use: put the project files with `vfs_put`, call `request` with a UTF-8 J
 { "op": "check" }
 { "op": "render", "set": "name", "card": 0, "date": "2026-10-07",
   "preview": true, "format": "rgba", "layout": true }
+{ "op": "check_cards", "set": "name", "date": "2026-10-07" }
+{ "op": "pdf", "set": "name", "date": "2026-10-07", "crop_marks": false }
 ```
 
 ### `info`
@@ -31,7 +33,7 @@ Returns `{ "version": "0.4.0", "format": 1 }`.
 
 ### `check`
 
-Returns `{ "diagnostics": [...], "project": {...} }`. The project summary lists the sets with their designs, params, cards and layers; it is written by `src/core/api.zig`, which the editor reads. Each diagnostic has the shape described in [Diagnostics](Diagnostics#json-shape).
+Returns `{ "diagnostics": [...], "project": {...} }`. The project summary lists the sets with their designs, params, cards and layers; it is written by `src/core/api.zig`, which the editor reads. A list param's `item` maps field names to a type name, or to `{ "type", "options", "default" }` for enum fields and fields with a default. Each diagnostic has the shape described in [Diagnostics](Diagnostics#json-shape).
 
 ### `render`
 
@@ -56,7 +58,15 @@ The answer's JSON is:
 }
 ```
 
-and the binary result holds the pixels or the PNG file. `layout` is present only when requested: for each layer and each repeat iteration, the resolved bounds with rotation, pivot, polygon points and the text size after auto-shrink. The editor draws its selection overlay from it.
+and the binary result holds the pixels or the PNG file. `layout` is present only when requested: for each layer and each repeat iteration, the resolved bounds with rotation, pivot, polygon points and the text size after auto-shrink. Layers inside a repeated group appear once per group iteration, with `instance` set to the iteration. The editor draws its selection overlay from it.
+
+### `check_cards`
+
+Evaluates every card of the set without drawing (like `yoshida check`) and returns `{ "pages": 0, "diagnostics": [...] }`. URL images that are not in the file system are skipped.
+
+### `pdf`
+
+Renders every card of the set into one PDF (the binary result) and returns `{ "pages": n, "diagnostics": [...] }`. With `"crop_marks": true`, each page gets a margin with crop marks at the trim line.
 
 ### `https://` images
 
